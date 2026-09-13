@@ -3,10 +3,10 @@
 
   const COPY = {
     es: {
-      "nav.cta": "Pronto",
+      "nav.cta": "Descargar",
       "hero.lineA": "La fuerza no se improvisa.",
       "hero.lineB": "Se arma.",
-      "hero.cta": "Pronto en App Store",
+      "hero.cta": "Descargar en App Store",
       "hero.secondary": "Ver la arquitectura",
 
       "name.title": "Armado. Equipado. Fortificado.",
@@ -129,7 +129,7 @@
       "life.cap": "Sport log",
 
       "cta.lead": "Arma el sistema. Deja de improvisar.",
-      "cta.store": "Pronto en App Store",
+      "cta.store": "Descargar en App Store",
       "cta.contact": "Contacto",
       "footer.privacy": "Privacidad",
       "footer.terms": "Términos",
@@ -137,10 +137,10 @@
       title: "ARMATUS — Arquitectura de fuerza. Sin improvisar.",
     },
     en: {
-      "nav.cta": "Soon",
+      "nav.cta": "Get the app",
       "hero.lineA": "Strength isn’t improvised.",
-      "hero.lineB": "It’s armed.",
-      "hero.cta": "Coming soon to the App Store",
+      "hero.lineB": "It’s built.",
+      "hero.cta": "Download on the App Store",
       "hero.secondary": "See the architecture",
 
       "name.title": "Armed. Equipped. Fortified.",
@@ -154,7 +154,7 @@
       "pos.tag": "Principle",
       "pos.title": "Architecture. Not lists.",
       "pos.lead":
-        "A closed protocol: calibrate you, arm the week, dose the day, log with precision, regenerate from evidence.",
+        "A closed protocol: calibrate you, build the week, dose the day, log with precision, regenerate from evidence.",
       "pos.badLabel": "Generic noise",
       "pos.bad":
         "Loose routines. No overload map. Runs don’t count. Fatigue is ignored until it hurts.",
@@ -262,8 +262,8 @@
       "life.c6b": "Autosave, pause, offline queue. The set doesn’t wait on Wi‑Fi.",
       "life.cap": "Sport log",
 
-      "cta.lead": "Arm the system. Stop improvising.",
-      "cta.store": "Coming soon to the App Store",
+      "cta.lead": "Build the system. Stop improvising.",
+      "cta.store": "Download on the App Store",
       "cta.contact": "Contact",
       "footer.privacy": "Privacy",
       "footer.terms": "Terms",
