@@ -2109,7 +2109,7 @@ main,
 .footer-note {
   margin: 0;
   font-size: 13px;
-  color: var(--text-tertiary);
+  color: #8e8e93;
 }
 
 /* Reveal — FadeInView: ~350ms, Y+16 */
@@ -2851,5 +2851,19 @@ main,
   .reveal.is-in .capability-list li,
   .reveal.is-in .canon li {
     animation: none !important;
+  }
+}
+
+
+/* Infinite decorative loops: paused while off-screen; on phones they also
+   wait for the first interaction (or ~6 s after load) so first paint and
+   input stay fast. */
+.anim-off :is(.ambient-orb, .logo-ring, .logo-ring--inner, .logo-core-glow, .hero-flash, .ripple, .bolt, .thunder-strike-flash, .thunder-bloom, .thunder-main, .thunder-core, .thunder-ghost, .thunder-branch, .thunder-spark, .ember, .scan-ring, .btn-primary, .compare-vs span, .compare-col--accent) {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 899px) {
+  html.motion-hold :is(.ambient-orb, .logo-ring, .logo-ring--inner, .logo-core-glow, .hero-flash, .ripple, .bolt, .thunder-strike-flash, .thunder-bloom, .thunder-main, .thunder-core, .thunder-ghost, .thunder-branch, .thunder-spark, .ember, .scan-ring, .btn-primary, .compare-vs span, .compare-col--accent) {
+    animation-play-state: paused !important;
   }
 }

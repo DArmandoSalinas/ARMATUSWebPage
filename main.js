@@ -150,6 +150,14 @@
       "track.cap3": "Sesión",
       "track.bocetoLabel": "Bocetos de técnica",
 
+      "floor.tag": "Nuevo · Herramientas de piso",
+      "floor.title": "Menos cuentas mentales. Más series limpias.",
+      "floor.lead":
+        "Calculadora de discos por lado, 1RM estimado en vivo contra tu última sesión y un resumen listo para compartir. Todo dentro del tracker, sin salir de la serie.",
+      "floor.cap1": "Discos por lado",
+      "floor.cap2": "1RM en vivo",
+      "floor.cap3": "Resumen",
+
       "journey.tag": "05 · Journey",
       "journey.title": "La evidencia manda la siguiente carga.",
       "journey.lead":
@@ -331,6 +339,14 @@
       "track.cap3": "Session",
       "track.bocetoLabel": "Technique bocetos",
 
+      "floor.tag": "New · Floor tools",
+      "floor.title": "Less mental math. Cleaner sets.",
+      "floor.lead":
+        "A per-side plate calculator, a live estimated 1RM against your last session, and a recap ready to share. All inside the tracker, without leaving the set.",
+      "floor.cap1": "Plates per side",
+      "floor.cap2": "Live e1RM",
+      "floor.cap3": "Recap",
+
       "journey.tag": "05 · Journey",
       "journey.title": "Evidence sets the next load.",
       "journey.lead":
@@ -441,6 +457,10 @@
       if (!id) return;
       const next = screenSrc(id, lang);
       if (img.getAttribute("src") === next) return;
+      if (img.hasAttribute("srcset")) {
+        const base = next.replace(/\.webp$/, "");
+        img.setAttribute("srcset", `${base}-480.webp 480w, ${base}.webp 960w`);
+      }
       img.setAttribute("src", next);
     });
   }
@@ -511,5 +531,31 @@
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+  }
+})();
+
+/* Decorative loops start on first interaction (or once the page has settled)
+   so first paint and input stay fast on phones; off-screen loops pause. */
+(function () {
+  const html = document.documentElement;
+  const events = ["pointerdown", "touchstart", "keydown", "wheel", "scroll"];
+  let released = false;
+  const release = () => {
+    if (released) return;
+    released = true;
+    html.classList.remove("motion-hold");
+    events.forEach((e) => window.removeEventListener(e, release, true));
+  };
+  events.forEach((e) => window.addEventListener(e, release, { capture: true, passive: true }));
+  const later = () => setTimeout(release, 6000);
+  if (document.readyState === "complete") later();
+  else window.addEventListener("load", later, { once: true });
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((en) => en.target.classList.toggle("anim-off", !en.isIntersecting)),
+      { rootMargin: "120px 0px" }
+    );
+    document.querySelectorAll("main > section, .site-footer, footer").forEach((s) => io.observe(s));
   }
 })();
