@@ -28,6 +28,53 @@
       "pos.good":
         "Perfil profundo. Semana con lógica. Readiness antes de cargar. Tracker con estándar técnico. Journey que alimenta el siguiente ciclo. ES / EN.",
 
+      "crit.tag": "Criterio",
+      "crit.title": "Personalizada no es un adjetivo. Es un cálculo.",
+      "crit.lead":
+        "Dos atletas parecidos no reciben el mismo calendario ni los mismos lifts. El modelo se elige por tu objetivo. La dosis, por tu evidencia. El split puede repetirse; la alineación, no.",
+      "crit.k1": "Especificidad",
+      "crit.k2": "Overload",
+      "crit.k3": "Recuperación",
+      "crit.k4": "Volumen",
+      "crit.k5": "RPE / RIR",
+      "crit.k6": "Individualización",
+      "crit.inTitle": "Qué entra al cálculo",
+      "crit.inLead":
+        "Personalizada no es poner tu nombre en un PPL. Es usar todos los datos que das — y volver a armar la semana cuando esos datos cambian.",
+      "crit.i1t": "Objetivo y plazo",
+      "crit.i1b":
+        "Hipertrofia, fuerza, pérdida de grasa, evento o deporte en temporada. Un plazo cercano busca el pico; uno lejano construye base. El modelo no se copia de un ejemplo.",
+      "crit.i2t": "Calendario y equipo",
+      "crit.i2b":
+        "Días, duración, ventanas reales, two-a-days, viajes. Solo lifts que puedes ejecutar con lo que tienes — sin máquinas inventadas.",
+      "crit.i3t": "Cuerpo y vetos",
+      "crit.i3b":
+        "Lesiones, ejercicios a evitar, estilo, disgustos. El ego no manda. El protocolo trabaja dentro de tus límites.",
+      "crit.i4t": "Capacidad de vida",
+      "crit.i4b":
+        "Sueño, estrés, nivel y años de práctica. Primero el techo. Después la carga.",
+      "crit.i5t": "Memoria y deporte",
+      "crit.i5b":
+        "Logs, PRs, check-in del día (energía, tiempo, lugar) y carrera, bici o natación. La fatiga externa cuenta. La semana siguiente no empieza en cero.",
+      "crit.scTitle": "En qué se basa",
+      "crit.scLead":
+        "Práctica defendible ACSM / NSCA: especificidad, sobrecarga progresiva, recuperación e individualización. Creatividad con criterios — no novedad al azar.",
+      "crit.s1t": "Especificidad",
+      "crit.s1b":
+        "El estímulo se elige por el objetivo. Fuerza privilegia compuestos y recuperación. Hipertrofia dosifica series duras por músculo. Un evento arma la semana alrededor de esa prueba.",
+      "crit.s2t": "Sobrecarga progresiva",
+      "crit.s2b":
+        "Se quedan como máximo uno o dos compuestos para overload. El resto rota ángulo, implemento o énfasis A vs B. La semana nueva sube carga, reps o densidad solo si los logs lo justifican.",
+      "crit.s3t": "Recuperación 48–72 h",
+      "crit.s3b":
+        "Sesiones duras del mismo músculo se espacian. El deporte externo entra como fatiga real. El rest también se programa — no es un hueco vacío.",
+      "crit.s4t": "Volumen MEV → MAV",
+      "crit.s4b":
+        "Del mínimo efectivo al máximo adaptable. Principiantes practican más con menos series duras. Avanzados dosifican más cuando recuperan. Nunca se dispara volumen e intensidad a la vez.",
+      "crit.s5t": "RPE / RIR y deload",
+      "crit.s5b":
+        "Última serie de compuestos alrededor de RPE 7–8. El fallo no es el estándar. Si se apilan sueño corto, estrés o dolor articular, el volumen baja ~40–50% antes de volver a empujar.",
+
       "loop.tag": "Protocolo",
       "loop.title": "Un ciclo cerrado. Cada vuelta, más preciso.",
       "loop.lead":
@@ -161,6 +208,53 @@
       "pos.goodLabel": "ARMATUS",
       "pos.good":
         "Deep profile. Week with logic. Readiness before load. Tracker with a technical standard. Journey that feeds the next cycle. EN / ES.",
+
+      "crit.tag": "Criterion",
+      "crit.title": "Personalized isn’t an adjective. It’s a calculation.",
+      "crit.lead":
+        "Two similar athletes don’t get the same calendar or the same lifts. The model is chosen from your goal. The dose, from your evidence. The split can repeat; the lineup cannot.",
+      "crit.k1": "Specificity",
+      "crit.k2": "Overload",
+      "crit.k3": "Recovery",
+      "crit.k4": "Volume",
+      "crit.k5": "RPE / RIR",
+      "crit.k6": "Individualization",
+      "crit.inTitle": "What enters the calculation",
+      "crit.inLead":
+        "Personalized is not putting your name on a PPL. It is using every input you give — and rebuilding the week when those inputs change.",
+      "crit.i1t": "Goal and deadline",
+      "crit.i1b":
+        "Hypertrophy, strength, cut, event, or in-season sport. A close deadline peaks; a distant one builds the base. The model is never copied from an example.",
+      "crit.i2t": "Calendar and equipment",
+      "crit.i2b":
+        "Days, duration, real windows, two-a-days, travel. Only lifts you can run with what you have — no invented machines.",
+      "crit.i3t": "Body and bans",
+      "crit.i3b":
+        "Injuries, exercises to avoid, style, dislikes. Ego doesn’t set the session. The protocol works inside your limits.",
+      "crit.i4t": "Life capacity",
+      "crit.i4b":
+        "Sleep, stress, level, and years of practice. Ceiling first. Load second.",
+      "crit.i5t": "Memory and sport",
+      "crit.i5b":
+        "Logs, PRs, the day’s check-in (energy, time, place), plus running, cycling, or swimming. External fatigue counts. Next week does not start from zero.",
+      "crit.scTitle": "What it stands on",
+      "crit.scLead":
+        "Defensible ACSM / NSCA practice: specificity, progressive overload, recovery, and individualization. Creative with criteria — not random novelty.",
+      "crit.s1t": "Specificity",
+      "crit.s1b":
+        "The stimulus is chosen from the goal. Strength privileges compounds and recovery. Hypertrophy doses hard sets per muscle. An event builds the week around that test.",
+      "crit.s2t": "Progressive overload",
+      "crit.s2b":
+        "At most one or two sticky compounds for overload. The rest rotate angle, implement, or A vs B emphasis. The new week adds load, reps, or density only when logs justify it.",
+      "crit.s3t": "48–72 h recovery",
+      "crit.s3b":
+        "Hard same-muscle sessions are spaced. External sport enters as real fatigue. Rest is programmed — not an empty gap.",
+      "crit.s4t": "Volume MEV → MAV",
+      "crit.s4b":
+        "From minimum effective to maximum adaptive. Beginners practice more with fewer hard sets. Advanced athletes dose more when they recover. Volume and intensity never spike together.",
+      "crit.s5t": "RPE / RIR and deload",
+      "crit.s5b":
+        "Last compound sets around RPE 7–8. Failure is not the standard. If short sleep, high stress, or joint pain stack, volume drops ~40–50% before you push again.",
 
       "loop.tag": "Protocol",
       "loop.title": "A closed loop. Each pass, sharper.",
