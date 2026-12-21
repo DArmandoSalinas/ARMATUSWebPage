@@ -1156,15 +1156,22 @@ main,
 
 .hero-free,
 .cta-free {
-  margin: var(--space-md) 0 0;
-  font-size: 14px;
+  margin: 6px 0 0;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
   color: var(--text-secondary);
 }
 
 .cta-free {
   text-align: center;
+}
+
+.v12-doctrine {
+  margin-top: calc(var(--space-xxl) + var(--space-lg));
+  padding-top: calc(var(--space-xxl) + var(--space-md));
+  border-top: 1px solid rgba(255, 107, 53, 0.2);
 }
 
 .v12-list {
@@ -2317,6 +2324,10 @@ main,
     width: 100%;
     margin-top: var(--space-lg);
     gap: 10px;
+  }
+
+  .hero-free {
+    margin-top: 8px;
   }
 
   .hero-cta .btn {
