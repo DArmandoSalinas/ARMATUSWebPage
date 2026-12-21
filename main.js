@@ -8,7 +8,7 @@
       "hero.lineB": "Se arma.",
       "hero.cta": "Descargar en App Store",
       "hero.secondary": "Ver la arquitectura",
-      "hero.free": "Gratis. Descarga y entrena.",
+      "hero.free": "Gratis · Descarga y entrena.",
 
       "name.title": "Armado. Equipado. Fortificado.",
       "name.latin": "armātus — del latín: armado, equipado, fortificado",
@@ -99,7 +99,7 @@
       "plan.tag": "02 · Plan semanal",
       "plan.title": "Overload con mapa. No ego.",
       "plan.lead":
-        "Cada semana tiene rumbo, dosis y razón. Empuja la progresión. Protege del sobreentrenamiento. El roadmap es visible — no improvisado. También puedes escribirla a mano.",
+        "Cada semana tiene rumbo, dosis y razón. Empuja la progresión. Protege del sobreentrenamiento. El roadmap es visible — no improvisado.",
       "plan.cap1": "Semana",
       "plan.cap2": "Rationale",
       "plan.cap3": "Modos",
@@ -111,7 +111,7 @@
       "plan.designTag": "Control",
       "plan.designTitle": "Tú defines. El sistema dosifica.",
       "plan.designLead":
-        "Plantilla, brief, chat o escritura a mano: “lower body el lunes”. Ves la propuesta con rationale. Aceptas — o mantienes la semana vigente.",
+        "Plantilla, brief o chat: “lower body el lunes”. Ves la propuesta con rationale. Aceptas — o mantienes la semana vigente.",
       "plan.cap5": "Diseño",
       "plan.cap6": "Chat",
       "plan.arsenalTag": "Capacidades",
@@ -130,9 +130,9 @@
         "Bajas carga o pausas. El protocolo sigue. El regreso no se inventa.",
       "plan.a5t": "Mapa de overload",
       "plan.a5b": "Ves la trayectoria de progresión — no solo la sesión de hoy.",
-      "plan.a6t": "Escribir a mano",
+      "plan.a6t": "Sesión custom",
       "plan.a6b":
-        "Mis rutinas y el plan semanal, escritos por ti. Conviven con el plan IA y con lo que asigne el coach.",
+        "Sales del plan del día en Coach. El registro sigue alimentando Journey.",
       "plan.cap7": "Overload",
 
       "coach.tag": "03 · Coach del día",
@@ -145,13 +145,13 @@
       "track.tag": "04 · Tracker · Técnica",
       "track.title": "Ejecución limpia. Datos limpios.",
       "track.lead":
-        "Series, carga, descanso automático al registrar, kg o lbs, alternativas con pick del coach. PR en vivo. Setup, errores, respiración — con bocetos. Autosave. La señal no manda en el gym.",
+        "Series, carga, rest, alternativas con pick del coach. Setup, errores, respiración — con bocetos. Autosave. La señal no manda en el gym.",
       "track.cap1": "En vivo",
       "track.cap2": "Guía",
       "track.cap3": "Sesión",
       "track.bocetoLabel": "Bocetos de técnica",
 
-      "floor.tag": "Herramientas de piso",
+      "floor.tag": "Nuevo · Herramientas de piso",
       "floor.title": "Menos cuentas mentales. Más series limpias.",
       "floor.lead":
         "Calculadora de discos por lado, 1RM estimado en vivo contra tu última sesión y un resumen listo para compartir. Todo dentro del tracker, sin salir de la serie.",
@@ -176,7 +176,7 @@
       "v12.manLead":
         "Mis rutinas y Escribir a mano. El workout o el plan semanal conviven con el plan IA y con lo que asigne el coach.",
       "v12.repTag": "Evidencia",
-      "v12.repTitle": "Prescrito contra real.",
+      "v12.repTitle": "Prescrito vs. real.",
       "v12.repLead":
         "Series, reps y cargas lado a lado. Lo no planeado queda marcado. Completado y perdido se distinguen. El resumen de sesión o de semana se comparte.",
       "v12.t1": "Descanso automático",
@@ -194,7 +194,7 @@
       "journey.tag": "05 · Journey",
       "journey.title": "La evidencia manda la siguiente carga.",
       "journey.lead":
-        "PRs, volumen, curvas, gym y deporte. Informe del coach: prescrito vs real. No es un feed. Es el dataset con el que ARMATUS regenera la semana.",
+        "PRs, volumen, curvas, gym y deporte. No es un feed. Es el dataset con el que ARMATUS regenera la semana.",
       "journey.cap": "Evidencia",
 
       "life.tag": "Híbrido",
@@ -217,7 +217,7 @@
       "life.cap": "Sport log",
 
       "cta.lead": "Arma el sistema. Deja de improvisar.",
-      "cta.free": "Gratis. Descarga y entrena.",
+      "cta.free": "Gratis · Descarga y entrena.",
       "cta.store": "Descargar en App Store",
       "cta.contact": "Contacto",
       "footer.privacy": "Privacidad",
@@ -231,7 +231,7 @@
       "hero.lineB": "It’s built.",
       "hero.cta": "Download on the App Store",
       "hero.secondary": "See the architecture",
-      "hero.free": "Free. Download and train.",
+      "hero.free": "Free · Download and train.",
 
       "name.title": "Armed. Equipped. Fortified.",
       "name.latin": "armātus — from Latin: armed, equipped, fortified",
@@ -322,7 +322,7 @@
       "plan.tag": "02 · Weekly plan",
       "plan.title": "Overload with a map. Not ego.",
       "plan.lead":
-        "Every week has direction, dose, and rationale. It pushes progression. It guards against overtraining. The roadmap is visible — never guessed. You can also write it by hand.",
+        "Every week has direction, dose, and rationale. It pushes progression. It guards against overtraining. The roadmap is visible — never guessed.",
       "plan.cap1": "Week",
       "plan.cap2": "Rationale",
       "plan.cap3": "Modes",
@@ -334,7 +334,7 @@
       "plan.designTag": "Control",
       "plan.designTitle": "You define. The system doses.",
       "plan.designLead":
-        "Template, brief, chat, or write by hand: “lower body on Monday.” See the proposal with rationale. Accept — or keep the live week.",
+        "Template, brief, or chat: “lower body on Monday.” See the proposal with rationale. Accept — or keep the live week.",
       "plan.cap5": "Design",
       "plan.cap6": "Chat",
       "plan.arsenalTag": "Capabilities",
@@ -353,9 +353,9 @@
         "Drop load or pause. The protocol stays intact. The return isn’t invented.",
       "plan.a5t": "Overload map",
       "plan.a5b": "See the progression trajectory — not only today’s session.",
-      "plan.a6t": "Write by hand",
+      "plan.a6t": "Custom session",
       "plan.a6b":
-        "My Routines and the weekly plan, written by you. They sit beside the AI plan and any coach assignment.",
+        "Leave today’s plan in Coach. The log still feeds Journey.",
       "plan.cap7": "Overload",
 
       "coach.tag": "03 · Daily coach",
@@ -368,13 +368,13 @@
       "track.tag": "04 · Tracker · Technique",
       "track.title": "Clean execution. Clean data.",
       "track.lead":
-        "Sets, load, automatic rest after you log, kg or lbs, alternatives with a coach pick. Live PRs. Setup, faults, breathing — with bocetos. Autosave. Signal doesn’t run the gym.",
+        "Sets, load, rest, alternatives with a coach pick. Setup, faults, breathing — with bocetos. Autosave. Signal doesn’t run the gym.",
       "track.cap1": "Live",
       "track.cap2": "Guide",
       "track.cap3": "Session",
       "track.bocetoLabel": "Technique bocetos",
 
-      "floor.tag": "Floor tools",
+      "floor.tag": "New · Floor tools",
       "floor.title": "Less mental math. Cleaner sets.",
       "floor.lead":
         "A per-side plate calculator, a live estimated 1RM against your last session, and a recap ready to share. All inside the tracker, without leaving the set.",
@@ -399,7 +399,7 @@
       "v12.manLead":
         "My Routines and Write Manually. The workout or the weekly plan sits beside the AI plan and any coach assignment.",
       "v12.repTag": "Evidence",
-      "v12.repTitle": "Prescribed against actual.",
+      "v12.repTitle": "Prescribed vs. actual.",
       "v12.repLead":
         "Sets, reps, and loads side by side. Unplanned work is tagged. Missed and completed stay distinct. Session and weekly summaries share cleanly.",
       "v12.t1": "Automatic rest",
@@ -417,7 +417,7 @@
       "journey.tag": "05 · Journey",
       "journey.title": "Evidence sets the next load.",
       "journey.lead":
-        "PRs, volume, curves, gym and sport. Coach report: prescribed vs actual. Not a feed. The dataset ARMATUS uses to regenerate the week.",
+        "PRs, volume, curves, gym and sport. Not a feed. The dataset ARMATUS uses to regenerate the week.",
       "journey.cap": "Evidence",
 
       "life.tag": "Hybrid",
@@ -440,7 +440,7 @@
       "life.cap": "Sport log",
 
       "cta.lead": "Build the system. Stop improvising.",
-      "cta.free": "Free. Download and train.",
+      "cta.free": "Free · Download and train.",
       "cta.store": "Download on the App Store",
       "cta.contact": "Contact",
       "footer.privacy": "Privacy",
