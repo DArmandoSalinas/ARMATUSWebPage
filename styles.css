@@ -1154,6 +1154,23 @@ main,
   margin-top: var(--space-xl);
 }
 
+.hero-free,
+.cta-free {
+  margin: var(--space-md) 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.cta-free {
+  text-align: center;
+}
+
+.v12-list {
+  margin-top: var(--space-xxl);
+}
+
 .hero-stage {
   position: relative;
   display: flex;
@@ -1235,7 +1252,8 @@ main,
 .hero-copy .logo-mark--hero,
 .hero-copy .wordmark--hero,
 .hero-copy .brand-underline,
-.hero-copy .hero-cta {
+.hero-copy .hero-cta,
+.hero-copy .hero-free {
   opacity: 0;
   transform: translateY(12px);
   animation: rise var(--motion-slow) var(--ease-out) forwards;
@@ -1254,6 +1272,9 @@ main,
 }
 .hero-copy .hero-cta {
   animation-delay: 780ms;
+}
+.hero-copy .hero-free {
+  animation-delay: 860ms;
 }
 
 .hero-stage .device {
@@ -2798,6 +2819,7 @@ main,
   .hero-copy .logo-mark--hero,
   .hero-copy .wordmark--hero,
   .hero-copy .hero-cta,
+  .hero-copy .hero-free,
   .hero-statement,
   .hero-stage .device,
   .hero-line--b,
