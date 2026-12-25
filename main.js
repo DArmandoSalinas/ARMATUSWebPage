@@ -151,7 +151,7 @@
       "track.cap3": "Sesión",
       "track.bocetoLabel": "Bocetos de técnica",
 
-      "floor.tag": "Nuevo · Herramientas de piso",
+      "floor.tag": "Herramientas de piso",
       "floor.title": "Menos cuentas mentales. Más series limpias.",
       "floor.lead":
         "Calculadora de discos por lado, 1RM estimado en vivo contra tu última sesión y un resumen listo para compartir. Todo dentro del tracker, sin salir de la serie.",
@@ -159,7 +159,7 @@
       "floor.cap2": "1RM en vivo",
       "floor.cap3": "Resumen",
 
-      "v12.tag": "Nuevo en 1.2",
+      "own.tag": "Entrena a tu manera",
       "v12.title": "El plan se escribe. El gym se comparte.",
       "v12.lead":
         "Compañero de entreno con código de 6 caracteres. Rutinas y semana a mano. Informe prescrito vs real. Tracker con descanso automático, PR en vivo, kg/lbs y recordatorios. Descarga y entrena: ARMATUS es gratis.",
@@ -222,6 +222,8 @@
       "cta.contact": "Contacto",
       "footer.privacy": "Privacidad",
       "footer.terms": "Términos",
+      "footer.coach": "Portal para coaches",
+      "skip": "Ir al contenido",
       "footer.note": "Guía general de entrenamiento. No es consejo médico.",
       title: "ARMATUS — Arquitectura de fuerza. Sin improvisar.",
     },
@@ -374,7 +376,7 @@
       "track.cap3": "Session",
       "track.bocetoLabel": "Technique bocetos",
 
-      "floor.tag": "New · Floor tools",
+      "floor.tag": "Floor tools",
       "floor.title": "Less mental math. Cleaner sets.",
       "floor.lead":
         "A per-side plate calculator, a live estimated 1RM against your last session, and a recap ready to share. All inside the tracker, without leaving the set.",
@@ -382,7 +384,7 @@
       "floor.cap2": "Live e1RM",
       "floor.cap3": "Recap",
 
-      "v12.tag": "New in 1.2",
+      "own.tag": "Train your way",
       "v12.title": "Write the plan. Share the gym.",
       "v12.lead":
         "A training partner on a 6-character code. Routines and the week, written by hand. Prescribed vs actual report. Tracker with automatic rest, live PRs, kg/lbs, and reminders. Download and train: ARMATUS is free.",
@@ -445,6 +447,8 @@
       "cta.contact": "Contact",
       "footer.privacy": "Privacy",
       "footer.terms": "Terms",
+      "footer.coach": "Coach portal",
+      "skip": "Skip to content",
       "footer.note": "General training guidance. Not medical advice.",
       title: "ARMATUS — Strength architecture. No improvisation.",
     },
@@ -561,7 +565,9 @@
   } catch (_) {
     /* ignore */
   }
-  applyLang(saved === "en" || saved === "es" ? saved : "es");
+  // First visit: the browser's language. The ES / EN switch always wins after that.
+  const browserLang = /^es/i.test(navigator.language || "es") ? "es" : "en";
+  applyLang(saved === "en" || saved === "es" ? saved : browserLang);
 
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
