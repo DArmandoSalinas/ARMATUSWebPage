@@ -3,12 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ARMATUS — Privacy Policy</title>
+  <title data-title-en="ARMATUS — Privacy Policy" data-title-es="ARMATUS — Política de Privacidad">ARMATUS — Privacy Policy</title>
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --black: #000; --surface: #1c1c1e; --orange: #ff6b35;
@@ -21,7 +18,7 @@
       -webkit-font-smoothing: antialiased;
     }
     header {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
       padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem);
       border-bottom: 1px solid var(--line);
     }
@@ -30,8 +27,20 @@
       letter-spacing: 0.18em; font-size: 0.9rem; color: var(--white);
       text-decoration: none;
     }
+    .head-actions { display: flex; align-items: center; gap: 1.1rem; }
     .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
     .back:hover { color: var(--orange); }
+    .lang {
+      display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
+      overflow: hidden; background: var(--surface);
+    }
+    .lang button {
+      appearance: none; border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+      padding: 0.3rem 0.75rem; cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] { background: var(--orange); color: #000; }
+    .lang button:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
     main {
       max-width: 720px; margin: 0 auto;
       padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem) 4rem;
@@ -46,6 +55,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700;
       font-size: 1.15rem; margin: 2.25rem 0 0.75rem;
     }
+    h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
     p, li { color: rgba(255,255,255,0.88); }
     ul { padding-left: 1.2rem; }
     li { margin: 0.4rem 0; }
@@ -54,96 +64,332 @@
       background: var(--surface); padding: 0.1em 0.35em;
       border-radius: 3px; font-size: 0.92em;
     }
+    .callout {
+      border: 1px solid var(--line); border-left: 3px solid var(--orange);
+      background: var(--surface); border-radius: 8px;
+      padding: 0.9rem 1.1rem; margin: 1.25rem 0;
+    }
+    .callout p { margin: 0; }
+    .toc { font-size: 0.92rem; }
     footer {
       margin-top: 3rem; padding-top: 1.5rem;
       border-top: 1px solid var(--line);
       font-size: 0.92rem; color: var(--muted);
     }
-  </style>
-</head>
+    footer a + a { margin-left: 1rem; }
+    /* Language switching. Both languages stay in the DOM; without JavaScript both are shown. */
+    html.js[data-lang="en"] [data-lang-block="es"],
+    html.js[data-lang="es"] [data-lang-block="en"] { display: none; }
+    html:not(.js) .lang { display: none; }
+  </style>  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      function pick() {
+        try {
+          var q = new URLSearchParams(location.search).get("lang");
+          if (q) {
+            q = q.toLowerCase().slice(0, 2);
+            if (q === "es" || q === "en") return q;
+          }
+        } catch (e) {}
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+        for (var i = 0; i < langs.length; i++) {
+          var l = String(langs[i] || "").toLowerCase();
+          if (l.indexOf("es") === 0) return "es";
+          if (l.indexOf("en") === 0) return "en";
+        }
+        return "en";
+      }
+      function apply(lang, updateUrl) {
+        root.setAttribute("data-lang", lang);
+        root.lang = lang;
+        var blocks = document.querySelectorAll("[data-lang-block]");
+        for (var i = 0; i < blocks.length; i++) {
+          blocks[i].hidden = blocks[i].getAttribute("data-lang-block") !== lang;
+        }
+        var btns = document.querySelectorAll("[data-set-lang]");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-set-lang") === lang ? "true" : "false");
+        }
+        var links = document.querySelectorAll("a[data-keep-lang]");
+        for (var k = 0; k < links.length; k++) {
+          var href = links[k].getAttribute("href").split("?")[0].split("#")[0];
+          links[k].setAttribute("href", href + "?lang=" + lang);
+        }
+        var title = document.querySelector("title[data-title-" + lang + "]");
+        if (title) document.title = title.getAttribute("data-title-" + lang);
+        if (updateUrl) {
+          try {
+            var url = new URL(location.href);
+            url.searchParams.set("lang", lang);
+            history.replaceState(null, "", url.pathname + url.search + url.hash);
+          } catch (e) {}
+        }
+      }
+      window.__armatusSetLang = apply;
+      apply(pick(), false);
+      document.addEventListener("DOMContentLoaded", function () { apply(pick(), false); });
+    })();
+  </script></head>
 <body>
   <header>
     <a class="mark" href="../">ARMATUS</a>
-    <a class="back" href="../">← Home</a>
+    <div class="head-actions">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+      </div>
+      <a class="back" href="../"><span data-lang-block="en">← Home</span><span data-lang-block="es">← Inicio</span></a>
+    </div>
   </header>
   <main>
+  <article data-lang-block="en" lang="en">
     <h1>Privacy Policy</h1>
-    <p class="sub">Last updated: <strong>December 26, 2026</strong></p>
+    <p class="sub">Last updated: <strong>December 26, 2026</strong> · Effective: <strong>December 26, 2026</strong></p>
 
-    <p>This Privacy Policy explains how <strong>Armatus</strong> ("Armatus", "we", "us") collects, uses, and shares information when you use the Armatus mobile application. By using Armatus you agree to the practices described here.</p>
-
-    <h2>Data controller</h2>
-    <p>The controller responsible for your personal data is <strong>Diego Armando Salinas — ARMATUS</strong>. For any privacy question or request, contact <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a>.</p>
-
-    <h2>1. Information we collect</h2>
+    <p>This Privacy Policy explains how ARMATUS collects, uses, shares and protects personal data. It applies to:</p>
     <ul>
-      <li><strong>Account information.</strong> When you create an account we store your email address and a hashed password. If you sign in with Apple or Google we store only the stable identifier provided by that service plus the email address it returns.</li>
-      <li><strong>Profile and fitness data.</strong> When you complete onboarding we store the profile you enter — name, age, height, weight, sex, fitness level, goals, training preferences, equipment, injuries, lifestyle answers, and related notes. This information is used to personalise your workouts.</li>
-      <li><strong>Workout activity.</strong> We store the workouts you generate, your logged sessions (exercises, sets, weights, reps, duration, intensity, notes) and any personal records you save.</li>
-      <li><strong>Coaching chat.</strong> Messages you send to the in-app coach and the coach's responses are stored so you can revisit them and so the coach can maintain context across sessions.</li>
-      <li><strong>Technical data.</strong> Our servers automatically log standard request metadata such as IP address, user-agent, request timestamps, and a request ID used to debug problems. We do not use this to track you across other apps or websites.</li>
+      <li>the <strong>ARMATUS mobile app</strong> for iOS and Android;</li>
+      <li>the <strong>ARMATUS Coach Web Portal</strong> at <a href="https://www.armatus.space">https://www.armatus.space</a>; and</li>
+      <li>the <strong>ARMATUS website</strong> at <a href="https://www.armatus.app">https://www.armatus.app</a>.</li>
+    </ul>
+    <p>Together, the “Service”. This page is the single, authoritative privacy notice for the Service. The Spanish version of this page includes the full Mexican privacy notice (Aviso de Privacidad Integral).</p>
+
+    <h2>1. Data controller</h2>
+    <p>The controller responsible for your personal data is <strong>Diego Armando Salinas (ARMATUS)</strong>, based in <strong>Monterrey, Nuevo León, México</strong>. For any privacy question or request, contact <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a>.</p>
+
+    <h2>2. Data we collect</h2>
+    <ul>
+      <li><strong>Account data.</strong> Your name and email address; the stable account identifier provided by Apple or Google if you use Sign in with Apple or Google; and, if you register with email and password, a bcrypt hash of your password (never the password itself).</li>
+      <li><strong>Profile and training preferences.</strong> Age, height, weight, sex, fitness level, goals, training preferences, equipment and related notes you enter during onboarding or later.</li>
+      <li><strong>Training and workout logs.</strong> Exercises, sets, reps, weights, sessions, duration, notes and personal records; workouts prescribed by a coach compared with what you actually logged; and your time zone and local calendar date, so that workouts and daily logs are assigned to the right day.</li>
+      <li><strong>Health and wellness data (special category data under GDPR Art. 9).</strong> Injuries and injury details, chronic conditions, sleep hours, stress level, diet style, daily readiness/energy check-ins, and your personal supplement tracking logs (which supplements you record and whether you took them each day).</li>
+      <li><strong>Coach–athlete shared data.</strong> Only when you explicitly link a coach with an invite code. What the coach can see is controlled by granular sharing toggles (workouts/logs, plan, injuries, readiness). You can change these toggles or unlink the coach at any time. Coaches may add notes to your logged workouts and assign plans.</li>
+      <li><strong>Shared report links.</strong> If you (or your linked coach) create a shareable report link (<code>/informe/{token}</code>), the report shows only the data within the sharing permissions in force.</li>
+      <li><strong>AI coaching inputs and outputs.</strong> When you use AI coaching, we send relevant context — your profile, injuries and health/wellness details, recent workouts, and the messages you write — to <strong>OpenAI</strong>, which generates the coaching response. <strong>Coach chat transcripts are not stored on ARMATUS servers</strong>; conversation context is kept on your device and sent with your request so the coach can follow the conversation. We also use <strong>fal.ai</strong> as an optional fallback to generate exercise illustration sketches (“bocetos”); only a description of the exercise and illustration style is sent to fal.ai, <strong>no personal user data</strong>.</li>
+      <li><strong>Coach Studio routines.</strong> Routines created and published in Coach Studio on armatus.space are stored on Vercel Blob (United States) so they can be opened through their shared link (<code>/rutina/{id}</code>).</li>
+      <li><strong>Diagnostics and technical data.</strong> Our servers log standard request metadata such as IP address, user-agent, timestamps and a request ID to operate and secure the Service. We use Sentry for error/crash and performance telemetry, configured with <code>send_default_pii=False</code>, so reports contain technical details (error, device, app version) and not your name or email.</li>
+    </ul>
+    <div class="callout"><p><strong>No advertising, no ad trackers, no tracking cookies.</strong> ARMATUS shows no advertising, uses no third-party advertising or cross-app tracking SDKs, and sets no tracking cookies on armatus.app or armatus.space. We do not sell your personal data.</p></div>
+
+    <h2>3. How we use data</h2>
+    <ul>
+      <li>To create and operate your account and provide the app, coach portal and website.</li>
+      <li>To track your training and progress, and to personalise plans, including with AI.</li>
+      <li>To share with a coach only what you choose to share after linking.</li>
+      <li>To keep the Service secure, prevent abuse, and diagnose crashes and errors.</li>
+      <li>To comply with legal obligations and respond to your requests.</li>
     </ul>
 
-    <h2>2. How we use information</h2>
+    <h2>4. Legal bases (GDPR Art. 6 and Art. 9)</h2>
+    <p>If you are in the EEA or the UK, we rely on:</p>
     <ul>
-      <li>To create and operate your account.</li>
-      <li>To generate personalised workout plans and respond to your coaching questions using a third-party large language model provider (currently OpenAI). The text we send includes your fitness profile, recent workout history, and your message — it never includes your password.</li>
-      <li>To improve reliability and performance (logs, error monitoring).</li>
-      <li>To comply with legal obligations and prevent abuse.</li>
+      <li><strong>Performance of a contract — Art. 6(1)(b) GDPR:</strong> to provide the core app and portal functionality you request (account, workout tracking, plans, coach linking).</li>
+      <li><strong>Explicit consent — Art. 9(2)(a) GDPR</strong> (together with Art. 6(1)(a)): for health and wellness data — injuries, chronic conditions, sleep, stress, diet, readiness check-ins and supplements — and for optional AI coaching that processes this data. <strong>You can withdraw your consent at any time</strong>, for example by removing that information, turning off AI features, or deleting your account, without affecting processing carried out before withdrawal. Where you do not consent, you can still log workouts manually.</li>
+      <li><strong>Legitimate interests — Art. 6(1)(f) GDPR:</strong> for security, abuse prevention and crash diagnostics that do not include personal identifiers.</li>
+      <li><strong>Legal obligation — Art. 6(1)(c) GDPR:</strong> where the law requires us to keep or disclose information.</li>
     </ul>
 
-    <h2>Legal basis for processing (GDPR Art. 6)</h2>
-    <p>If you are in the EEA or the UK, we process your personal data on these legal bases:</p>
+    <h2>5. Who we share data with</h2>
+    <p>We share personal data only with service providers that process it on our behalf, or when you choose to share it:</p>
     <ul>
-      <li><strong>Performance of a contract</strong> (Art. 6(1)(b) GDPR) — to create and run your account, track your workouts and progress, generate your plans, and provide coaching, including sharing with a coach or training partner you choose to connect.</li>
-      <li><strong>Legitimate interests</strong> (Art. 6(1)(f) GDPR) — to keep the service secure, prevent abuse, and diagnose crashes and errors so the app stays reliable.</li>
-      <li><strong>Consent</strong> (Art. 6(1)(a) GDPR) — where we ask for it, for optional features. You can withdraw consent at any time without affecting processing carried out before.</li>
-      <li><strong>Legal obligation</strong> (Art. 6(1)(c) GDPR) — where the law requires us to keep or disclose information.</li>
+      <li><strong>Railway</strong> (United States) — hosting of the backend and database.</li>
+      <li><strong>OpenAI</strong> (United States) — AI coaching responses. Data submitted through the OpenAI API is not used to train their models by default.</li>
+      <li><strong>fal.ai</strong> — optional fallback for exercise illustration sketches; no personal user data is sent.</li>
+      <li><strong>Sentry</strong> (Functional Software, Inc., United States) — crash and error diagnostics without default personal identifiers.</li>
+      <li><strong>Vercel</strong> (United States) — hosting of armatus.app and armatus.space, and Blob storage for shared Coach Studio routines.</li>
+      <li><strong>Apple and Google</strong> — only if you choose Sign in with Apple or Google; they receive standard sign-in metadata.</li>
+      <li><strong>Your coach</strong> — only after you link a coach, and only the categories you allow.</li>
+      <li><strong>Legal.</strong> Authorities, when required by law or to prevent fraud, abuse or harm.</li>
     </ul>
 
-    <h2>3. Data we do NOT collect</h2>
+    <h2>6. International data transfers</h2>
+    <p>ARMATUS is operated from Mexico and our subprocessors — <strong>Railway, OpenAI, Sentry and Vercel</strong> — process data in the <strong>United States</strong>. Your data may therefore be transferred outside your country, including outside the EEA, the UK and Mexico. These cross-border transfers rely on the European Commission’s <strong>Standard Contractual Clauses (SCCs)</strong> (and the UK Addendum or IDTA where applicable), the <strong>EU–US Data Privacy Framework</strong> where the provider is certified, and <strong>Data Processing Agreements (DPAs)</strong> with each vendor. We do not rely on your mere use of the app as consent to transfers.</p>
+
+    <h2>7. Data retention</h2>
     <ul>
-      <li>We do not collect device location, contacts, photos, the camera, the microphone, health/fitness data from Apple Health, or any data not described above.</li>
-      <li>We do not use third-party advertising or cross-app tracking SDKs.</li>
-      <li>We do not sell your personal information.</li>
+      <li><strong>Account, workout, health and supplement data:</strong> kept while your account is active, and deleted immediately through cascading deletion when you delete your account in the app (or in the Coach Portal) or ask us by email to delete it.</li>
+      <li><strong>Shared coach report links</strong> (<code>/informe/{token}</code>): expire automatically after <strong>30 days</strong>, or immediately when revoked or when the coach is unlinked.</li>
+      <li><strong>Infrastructure backups, server logs, Sentry crash diagnostics, and OpenAI API logs</strong> (retained by OpenAI only for abuse monitoring, not for training): kept only for the limited operational retention windows of each provider, after which they are deleted or overwritten.</li>
     </ul>
 
-    <h2>4. How we share information</h2>
-    <ul>
-      <li><strong>AI service providers.</strong> To generate coach responses we send the necessary context (your profile and message) to OpenAI under their data-processing terms. OpenAI does not train on data submitted via their API.</li>
-      <li><strong>Infrastructure providers.</strong> We host the Armatus backend and database on third-party cloud infrastructure (currently Railway). Those providers process data on our instructions only.</li>
-      <li><strong>Crash diagnostics.</strong> We use Sentry (Functional Software, Inc., United States) to collect crash and error reports so we can find and fix problems. These reports contain technical details such as the error, device and app version, and are configured not to include your name or email.</li>
-      <li><strong>Authentication providers.</strong> If you choose Sign in with Apple or Google, those services receive standard sign-in metadata from your device.</li>
-      <li><strong>Legal.</strong> We may disclose information when required by law or to prevent fraud, abuse, or harm.</li>
-    </ul>
-
-    <h2>5. Data retention &amp; deletion</h2>
-    <p>Your data is kept while your account exists. You can download a copy of your data at any time from <em>Profile → Export my data</em> (also available in Settings), which gives you a JSON file you can save or share. You can permanently delete your account at any time from <em>Profile → Data &amp; account → Delete account &amp; data</em>. Deletion removes your profile, workout history, coach chats, personal records, and weekly plans from our active databases.</p>
-
-    <h2>6. Security</h2>
-    <p>Passwords are stored as bcrypt hashes. Network traffic between the app and our servers uses HTTPS. Authentication tokens on your device are stored in the iOS Keychain or Android Keystore (via <code>expo-secure-store</code>). No method of electronic storage is 100% secure; we cannot guarantee absolute security.</p>
-
-    <h2>7. Children</h2>
-    <p>Armatus is not intended for children under 13 (or under 16 in the EU/UK), and we do not knowingly collect information from them. If you believe a child has provided us with information, contact us and we will delete it.</p>
-
-    <h2>8. International users</h2>
-    <p>Armatus may be operated and accessed from anywhere in the world. By using the app you consent to the transfer of your information to the countries where our service providers operate.</p>
+    <h2>8. Security</h2>
+    <p>Passwords are stored as bcrypt hashes. Traffic between the apps, websites and our servers uses HTTPS. Authentication tokens on your phone are stored in the iOS Keychain or Android Keystore. No method of electronic storage is 100% secure, so we cannot guarantee absolute security.</p>
 
     <h2>9. Your rights</h2>
-    <p>Depending on where you live (e.g. EEA, UK, California), you may have rights to access, correct, port, restrict, or delete your personal data, and to object to certain processing. Contact us at <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> to exercise these rights.</p>
+    <p>Depending on where you live, you have some or all of the following rights:</p>
+    <ul>
+      <li><strong>Access</strong> to your personal data.</li>
+      <li><strong>Rectification</strong> of inaccurate data (you can edit most data in the app).</li>
+      <li><strong>Erasure</strong> — delete your account and data in the app from <em>Profile → Data &amp; account → Delete account &amp; data</em>, or by email.</li>
+      <li><strong>Portability</strong> — export your data as a JSON file in the app from <em>Profile → Export my data</em>.</li>
+      <li><strong>Restriction</strong> of processing and <strong>objection</strong> to processing based on legitimate interests.</li>
+      <li><strong>Withdrawal of consent at any time</strong>, without affecting processing carried out before.</li>
+    </ul>
+    <p>To exercise any right, email <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> from the address linked to your account. We may ask you to confirm your identity. We respond <strong>within 1 month</strong> under the GDPR (extendable by two further months for complex requests, with notice), and within <strong>20 business days</strong> for ARCO requests under Mexican law.</p>
+    <p><strong>Complaints.</strong> You have the right to lodge a complaint with your local data protection supervisory authority, for example your EU data protection authority, the UK Information Commissioner’s Office (ICO), or the competent Mexican authority.</p>
+    <p><strong>California and other US state privacy laws.</strong> ARMATUS <strong>does not sell personal data</strong> and does <strong>not share personal data for cross-context behavioral advertising</strong>. We will not discriminate against you for exercising your privacy rights.</p>
 
-    <h2>10. Health disclaimer</h2>
-    <p>Armatus provides general fitness guidance only. It is not medical advice and is not a substitute for consultation with a qualified healthcare professional. Always consult your physician before starting any new exercise program.</p>
+    <h2>10. Mexico — Aviso de Privacidad (summary)</h2>
+    <p>If you are in Mexico, the Aviso de Privacidad Integral in the Spanish version of this page applies. In short: the controller is Diego Armando Salinas (ARMATUS), Monterrey, Nuevo León, México; data is used only for the primary purposes of providing the Service (there are no secondary purposes such as marketing or sale of data); data is transferred only to technology processors (Railway, OpenAI, Sentry, Vercel) as needed to operate the Service; and you can exercise your ARCO rights (Access, Rectification, Cancellation and Opposition) by emailing <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a>.</p>
 
-    <h2>11. Changes to this policy</h2>
-    <p>We may update this Privacy Policy from time to time. Material changes will be reflected by the "Last updated" date at the top of this page and, when appropriate, by an in-app notice.</p>
+    <h2>11. Minimum age</h2>
+    <p>ARMATUS is not intended for anyone under <strong>16 years old</strong>, and we do not knowingly collect personal data from children under 16. If you believe a person under 16 has provided us with data, contact us and we will delete it.</p>
 
-    <h2>12. Contact</h2>
-    <p>Questions about this policy: <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a></p>
+    <h2>12. Health disclaimer</h2>
+    <p>ARMATUS provides fitness and training information only. It is not medical advice and is not a substitute for consultation with a qualified healthcare professional. See our <a href="terms.html" data-keep-lang>Terms of Service</a>.</p>
+
+    <h2>13. Changes to this policy</h2>
+    <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with a new “Last updated” date and, when material, communicated by an in-app notice or by email where appropriate.</p>
+
+    <h2>14. Contact</h2>
+    <p>Diego Armando Salinas (ARMATUS), Monterrey, Nuevo León, México · <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a></p>
 
     <footer>
       <a href="../">← Back to ARMATUS</a>
+      <a href="terms.html" data-keep-lang>Terms of Service</a>
     </footer>
+  </article>
+
+  <article data-lang-block="es" lang="es">
+    <h1>Política de Privacidad</h1>
+    <p class="sub">Última actualización: <strong>26 de diciembre de 2026</strong> · Vigente desde: <strong>26 de diciembre de 2026</strong></p>
+
+    <p>Esta Política de Privacidad explica cómo ARMATUS recopila, usa, comparte y protege los datos personales. Aplica a:</p>
+    <ul>
+      <li>la <strong>app móvil ARMATUS</strong> para iOS y Android;</li>
+      <li>el <strong>Portal Web para Coaches de ARMATUS</strong> en <a href="https://www.armatus.space">https://www.armatus.space</a>; y</li>
+      <li>el <strong>sitio web de ARMATUS</strong> en <a href="https://www.armatus.app">https://www.armatus.app</a>.</li>
+    </ul>
+    <p>En conjunto, el “Servicio”. Esta página es la fuente única y oficial del aviso de privacidad del Servicio. El <a href="#aviso-mx">Aviso de Privacidad Integral para México</a> está al final.</p>
+
+    <h2>1. Responsable de los datos</h2>
+    <p>El responsable del tratamiento de tus datos personales es <strong>Diego Armando Salinas (ARMATUS)</strong>, con domicilio en <strong>Monterrey, Nuevo León, México</strong>. Para cualquier pregunta o solicitud de privacidad, escribe a <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a>.</p>
+
+    <h2>2. Datos que recopilamos</h2>
+    <ul>
+      <li><strong>Datos de cuenta.</strong> Tu nombre y correo electrónico; el identificador estable que proporcionan Apple o Google si usas Iniciar sesión con Apple o Google; y, si te registras con correo y contraseña, un hash bcrypt de tu contraseña (nunca la contraseña en sí).</li>
+      <li><strong>Perfil y preferencias de entrenamiento.</strong> Edad, estatura, peso, sexo, nivel, objetivos, preferencias de entrenamiento, equipo y notas relacionadas que ingresas en el onboarding o después.</li>
+      <li><strong>Registros de entrenamiento.</strong> Ejercicios, series, repeticiones, pesos, sesiones, duración, notas y récords personales; los entrenos asignados por un coach comparados con lo que realmente registraste; y tu zona horaria y fecha local, para asignar entrenos y registros diarios al día correcto.</li>
+      <li><strong>Datos de salud y bienestar (categoría especial según el Art. 9 del RGPD).</strong> Lesiones y su detalle, condiciones crónicas, horas de sueño, nivel de estrés, tipo de dieta, check-ins diarios de energía/readiness y tus registros personales de suplementos (qué suplementos registras y si los tomaste cada día).</li>
+      <li><strong>Datos compartidos entre coach y atleta.</strong> Solo cuando vinculas explícitamente a un coach con un código de invitación. Lo que el coach puede ver se controla con interruptores granulares (entrenos/registros, plan, lesiones, readiness). Puedes cambiarlos o desvincular al coach en cualquier momento. Los coaches pueden agregar notas a tus entrenos registrados y asignarte planes.</li>
+      <li><strong>Enlaces de informes compartidos.</strong> Si tú (o tu coach vinculado) crean un enlace de informe compartible (<code>/informe/{token}</code>), el informe muestra solo los datos permitidos por los permisos vigentes.</li>
+      <li><strong>Entradas y respuestas del coaching con IA.</strong> Cuando usas el coaching con IA, enviamos el contexto necesario — tu perfil, lesiones y datos de salud/bienestar, entrenos recientes y los mensajes que escribes — a <strong>OpenAI</strong>, que genera la respuesta. <strong>Las conversaciones con el coach no se guardan en los servidores de ARMATUS</strong>; el contexto de la conversación se conserva en tu dispositivo y se envía con tu solicitud para que el coach pueda seguir la conversación. También usamos <strong>fal.ai</strong> como respaldo opcional para generar bocetos de ilustración de ejercicios; a fal.ai solo se envía una descripción del ejercicio y del estilo de ilustración, <strong>sin datos personales del usuario</strong>.</li>
+      <li><strong>Rutinas de Coach Studio.</strong> Las rutinas creadas y publicadas en Coach Studio en armatus.space se almacenan en Vercel Blob (Estados Unidos) para poder abrirse mediante su enlace compartido (<code>/rutina/{id}</code>).</li>
+      <li><strong>Diagnóstico y datos técnicos.</strong> Nuestros servidores registran metadatos estándar de las solicitudes, como dirección IP, user-agent, fecha y hora y un ID de solicitud, para operar y proteger el Servicio. Usamos Sentry para telemetría de errores, fallos y rendimiento, configurado con <code>send_default_pii=False</code>, por lo que los reportes contienen detalles técnicos (error, dispositivo, versión de la app) y no tu nombre ni tu correo.</li>
+    </ul>
+    <div class="callout"><p><strong>Sin publicidad, sin rastreadores publicitarios, sin cookies de seguimiento.</strong> ARMATUS no muestra publicidad, no usa SDKs de publicidad de terceros ni de rastreo entre apps, y no coloca cookies de seguimiento en armatus.app ni en armatus.space. No vendemos tus datos personales.</p></div>
+
+    <h2>3. Cómo usamos los datos</h2>
+    <ul>
+      <li>Para crear y operar tu cuenta y ofrecer la app, el portal de coaches y el sitio web.</li>
+      <li>Para registrar tu entrenamiento y progreso, y personalizar planes, incluso con IA.</li>
+      <li>Para compartir con un coach solo lo que decides compartir después de vincularlo.</li>
+      <li>Para mantener seguro el Servicio, prevenir abusos y diagnosticar fallos y errores.</li>
+      <li>Para cumplir obligaciones legales y atender tus solicitudes.</li>
+    </ul>
+
+    <h2>4. Bases legales (RGPD Art. 6 y Art. 9)</h2>
+    <p>Si estás en el Espacio Económico Europeo o en el Reino Unido, nos basamos en:</p>
+    <ul>
+      <li><strong>Ejecución de un contrato — Art. 6(1)(b) RGPD:</strong> para ofrecer las funciones principales de la app y del portal que solicitas (cuenta, registro de entrenos, planes, vinculación con coach).</li>
+      <li><strong>Consentimiento explícito — Art. 9(2)(a) RGPD</strong> (junto con el Art. 6(1)(a)): para los datos de salud y bienestar — lesiones, condiciones crónicas, sueño, estrés, dieta, check-ins de readiness y suplementos — y para el coaching opcional con IA que trata estos datos. <strong>Puedes retirar tu consentimiento en cualquier momento</strong>, por ejemplo eliminando esa información, desactivando las funciones de IA o eliminando tu cuenta, sin que ello afecte al tratamiento previo. Si no das tu consentimiento, puedes seguir registrando tus entrenos manualmente.</li>
+      <li><strong>Interés legítimo — Art. 6(1)(f) RGPD:</strong> para seguridad, prevención de abusos y diagnóstico de fallos que no incluye identificadores personales.</li>
+      <li><strong>Obligación legal — Art. 6(1)(c) RGPD:</strong> cuando la ley nos obliga a conservar o divulgar información.</li>
+    </ul>
+
+    <h2>5. Con quién compartimos datos</h2>
+    <p>Solo compartimos datos personales con proveedores que los tratan por nuestra cuenta, o cuando tú decides compartirlos:</p>
+    <ul>
+      <li><strong>Railway</strong> (Estados Unidos) — alojamiento del backend y la base de datos.</li>
+      <li><strong>OpenAI</strong> (Estados Unidos) — respuestas del coaching con IA. Por defecto, los datos enviados mediante la API de OpenAI no se usan para entrenar sus modelos.</li>
+      <li><strong>fal.ai</strong> — respaldo opcional para bocetos de ejercicios; no se envían datos personales del usuario.</li>
+      <li><strong>Sentry</strong> (Functional Software, Inc., Estados Unidos) — diagnóstico de fallos y errores sin identificadores personales por defecto.</li>
+      <li><strong>Vercel</strong> (Estados Unidos) — alojamiento de armatus.app y armatus.space, y almacenamiento Blob para rutinas compartidas de Coach Studio.</li>
+      <li><strong>Apple y Google</strong> — solo si eliges Iniciar sesión con Apple o Google; reciben los metadatos estándar del inicio de sesión.</li>
+      <li><strong>Tu coach</strong> — solo después de vincularlo, y solo las categorías que permitas.</li>
+      <li><strong>Autoridades</strong> — cuando lo exija la ley o para prevenir fraude, abuso o daños.</li>
+    </ul>
+
+    <h2>6. Transferencias internacionales de datos</h2>
+    <p>ARMATUS opera desde México y nuestros encargados — <strong>Railway, OpenAI, Sentry y Vercel</strong> — tratan datos en <strong>Estados Unidos</strong>. Por ello, tus datos pueden transferirse fuera de tu país, incluso fuera del EEE, del Reino Unido y de México. Estas transferencias se basan en las <strong>Cláusulas Contractuales Tipo (SCC)</strong> de la Comisión Europea (y el Addendum o IDTA del Reino Unido cuando aplique), el <strong>Marco de Privacidad de Datos UE–EE. UU.</strong> cuando el proveedor esté certificado, y los <strong>Acuerdos de Tratamiento de Datos (DPA)</strong> con cada proveedor. No consideramos que el simple uso de la app sea un consentimiento a las transferencias.</p>
+
+    <h2>7. Conservación de datos</h2>
+    <ul>
+      <li><strong>Datos de cuenta, entrenos, salud y suplementos:</strong> se conservan mientras tu cuenta esté activa y se eliminan de inmediato mediante borrado en cascada cuando eliminas tu cuenta en la app (o en el Portal de Coaches) o nos lo pides por correo.</li>
+      <li><strong>Enlaces de informes compartidos</strong> (<code>/informe/{token}</code>): caducan automáticamente a los <strong>30 días</strong>, o de inmediato si se revocan o se desvincula al coach.</li>
+      <li><strong>Respaldos de infraestructura, registros del servidor, diagnósticos de Sentry y registros de la API de OpenAI</strong> (que OpenAI conserva solo para monitoreo de abusos, no para entrenamiento): se conservan únicamente durante los periodos operativos limitados de cada proveedor, y después se eliminan o sobrescriben.</li>
+    </ul>
+
+    <h2>8. Seguridad</h2>
+    <p>Las contraseñas se guardan como hashes bcrypt. El tráfico entre las apps, los sitios y nuestros servidores usa HTTPS. Los tokens de autenticación en tu teléfono se guardan en el Llavero de iOS o en el Keystore de Android. Ningún método de almacenamiento electrónico es 100% seguro, por lo que no podemos garantizar seguridad absoluta.</p>
+
+    <h2>9. Tus derechos</h2>
+    <p>Según dónde vivas, tienes algunos o todos estos derechos:</p>
+    <ul>
+      <li><strong>Acceso</strong> a tus datos personales.</li>
+      <li><strong>Rectificación</strong> de datos inexactos (puedes editar la mayoría en la app).</li>
+      <li><strong>Supresión</strong> — elimina tu cuenta y tus datos en la app desde <em>Perfil → Datos y cuenta → Eliminar cuenta y datos</em>, o por correo.</li>
+      <li><strong>Portabilidad</strong> — exporta tus datos en formato JSON desde <em>Perfil → Exportar mis datos</em>.</li>
+      <li><strong>Limitación</strong> del tratamiento y <strong>oposición</strong> al tratamiento basado en interés legítimo.</li>
+      <li><strong>Retirar tu consentimiento en cualquier momento</strong>, sin afectar al tratamiento previo.</li>
+    </ul>
+    <p>Para ejercer cualquier derecho, escribe a <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> desde el correo vinculado a tu cuenta. Podemos pedirte que confirmes tu identidad. Respondemos <strong>en un plazo máximo de 1 mes</strong> conforme al RGPD (prorrogable dos meses más en solicitudes complejas, avisándote), y en un máximo de <strong>20 días hábiles</strong> para solicitudes ARCO conforme a la ley mexicana.</p>
+    <p><strong>Reclamaciones.</strong> Tienes derecho a presentar una reclamación ante tu autoridad local de protección de datos, por ejemplo la autoridad de control de tu país en la UE, la Information Commissioner’s Office (ICO) del Reino Unido o la autoridad mexicana competente.</p>
+    <p><strong>California y otras leyes estatales de EE. UU.</strong> ARMATUS <strong>no vende datos personales</strong> y <strong>no comparte datos personales para publicidad conductual entre contextos</strong>. No te discriminaremos por ejercer tus derechos de privacidad.</p>
+
+    <h2>10. Edad mínima</h2>
+    <p>ARMATUS no está dirigido a menores de <strong>16 años</strong> y no recopilamos conscientemente datos personales de menores de 16. Si crees que una persona menor de 16 años nos proporcionó datos, contáctanos y los eliminaremos.</p>
+
+    <h2>11. Aviso de salud</h2>
+    <p>ARMATUS ofrece únicamente información de fitness y entrenamiento. No es consejo médico ni sustituye la consulta con un profesional de la salud calificado. Consulta nuestros <a href="terms.html" data-keep-lang>Términos de Servicio</a>.</p>
+
+    <h2 id="aviso-mx">12. Aviso de Privacidad Integral (México — LFPDPPP)</h2>
+    <h3>Identidad y domicilio del responsable</h3>
+    <p><strong>Diego Armando Salinas (ARMATUS)</strong>, con domicilio en <strong>Monterrey, Nuevo León, México</strong>, es responsable del tratamiento de tus datos personales. Contacto: <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a>.</p>
+    <h3>Datos personales que tratamos</h3>
+    <p>Datos de identificación y contacto (nombre, correo electrónico, identificadores de inicio de sesión de Apple o Google); datos de cuenta (hash de contraseña); datos de perfil y entrenamiento (edad, estatura, peso, sexo, nivel, objetivos, equipo, registros de entrenos); y <strong>datos personales sensibles</strong> de salud y bienestar (lesiones, condiciones crónicas, sueño, estrés, dieta, check-ins de readiness y registros de suplementos), que tratamos únicamente con tu consentimiento y para las finalidades primarias descritas.</p>
+    <h3>Finalidades primarias</h3>
+    <ul>
+      <li>Crear y administrar tu cuenta y brindarte la app, el portal de coaches y el sitio web.</li>
+      <li>Registrar tus entrenos y progreso, y personalizar planes y recomendaciones, incluso mediante IA (OpenAI).</li>
+      <li>Permitir, si tú lo decides, compartir información con un coach que vincules.</li>
+      <li>Mantener la seguridad, prevenir abusos y dar soporte técnico.</li>
+    </ul>
+    <p><strong>No existen finalidades secundarias</strong>: no usamos tus datos para mercadotecnia, prospección comercial ni venta de datos. Si en el futuro quisiéramos usarlos para una finalidad secundaria, te lo informaremos y te pediremos tu consentimiento; puedes manifestar tu negativa desde ahora escribiendo a <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a>.</p>
+    <h3>Transferencias</h3>
+    <p>Para operar el Servicio transferimos datos a encargados tecnológicos: <strong>Railway</strong> (alojamiento y base de datos), <strong>OpenAI</strong> (respuestas de IA), <strong>Sentry</strong> (diagnóstico de errores) y <strong>Vercel</strong> (alojamiento web y rutinas compartidas), ubicados en Estados Unidos. Estas transferencias son necesarias para la prestación del Servicio y no requieren tu consentimiento conforme a la ley aplicable. No vendemos ni transferimos tus datos a terceros con fines publicitarios. También podremos compartir datos con tu coach solo si lo vinculas y en la medida que permitas, o con autoridades cuando lo exija la ley.</p>
+    <h3>Derechos ARCO</h3>
+    <p>Tienes derecho a <strong>Acceder, Rectificar, Cancelar</strong> tus datos personales y a <strong>Oponerte</strong> a su tratamiento (derechos ARCO). Para ejercerlos, envía una solicitud a <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> que incluya: tu nombre y el correo de tu cuenta; un medio para comunicarte la respuesta; los documentos que acrediten tu identidad (o la representación legal, en su caso); la descripción clara de los datos y del derecho que deseas ejercer; y cualquier elemento que facilite localizar tus datos. También puedes cancelar tu cuenta directamente en la app (<em>Perfil → Datos y cuenta → Eliminar cuenta y datos</em>) y obtener una copia de tus datos con <em>Exportar mis datos</em>.</p>
+    <p>Te comunicaremos la determinación en un plazo máximo de <strong>20 días hábiles</strong> desde que recibamos tu solicitud y, si procede, la haremos efectiva dentro de los <strong>15 días hábiles</strong> siguientes. Estos plazos pueden ampliarse una sola vez por un periodo igual cuando esté justificado.</p>
+    <h3>Cómo limitar el uso o divulgación de tus datos</h3>
+    <p>Puedes limitar el uso o divulgación de tus datos ajustando los interruptores de lo que compartes con tu coach, desvinculando a tu coach, dejando de usar las funciones de IA, retirando datos de salud de tu perfil o escribiendo a <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> para solicitar la limitación. Puedes revocar tu consentimiento en cualquier momento, sin efectos retroactivos.</p>
+    <h3>Uso de cookies</h3>
+    <p>armatus.app y armatus.space no usan cookies de seguimiento ni tecnologías de publicidad. El portal puede guardar en tu navegador datos técnicos necesarios para mantener tu sesión y tus preferencias de idioma o tema.</p>
+    <h3>Cambios al aviso</h3>
+    <p>Cualquier cambio a este Aviso de Privacidad se publicará en esta página (<a href="https://www.armatus.app/legal/privacy?lang=es">https://www.armatus.app/legal/privacy</a>) con la nueva fecha de actualización y, si es sustancial, mediante un aviso dentro de la app o por correo electrónico.</p>
+
+    <h2>13. Cambios a esta política</h2>
+    <p>Podemos actualizar esta Política de Privacidad. Los cambios se publicarán en esta página con una nueva fecha de “Última actualización” y, cuando sean sustanciales, se comunicarán con un aviso en la app o por correo cuando corresponda.</p>
+
+    <h2>14. Contacto</h2>
+    <p>Diego Armando Salinas (ARMATUS), Monterrey, Nuevo León, México · <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a></p>
+
+    <footer>
+      <a href="../">← Volver a ARMATUS</a>
+      <a href="terms.html" data-keep-lang>Términos de Servicio</a>
+    </footer>
+  </article>
   </main>
-</body>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll("[data-set-lang]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          window.__armatusSetLang(this.getAttribute("data-set-lang"), true);
+        });
+      }
+    })();
+  </script></body>
 </html>

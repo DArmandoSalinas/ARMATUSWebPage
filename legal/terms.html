@@ -3,12 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ARMATUS — Terms of Use</title>
+  <title data-title-en="ARMATUS — Terms of Service" data-title-es="ARMATUS — Términos de Servicio">ARMATUS — Terms of Service</title>
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --black: #000; --surface: #1c1c1e; --orange: #ff6b35;
@@ -21,7 +18,7 @@
       -webkit-font-smoothing: antialiased;
     }
     header {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
       padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem);
       border-bottom: 1px solid var(--line);
     }
@@ -30,8 +27,20 @@
       letter-spacing: 0.18em; font-size: 0.9rem; color: var(--white);
       text-decoration: none;
     }
+    .head-actions { display: flex; align-items: center; gap: 1.1rem; }
     .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
     .back:hover { color: var(--orange); }
+    .lang {
+      display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
+      overflow: hidden; background: var(--surface);
+    }
+    .lang button {
+      appearance: none; border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+      padding: 0.3rem 0.75rem; cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] { background: var(--orange); color: #000; }
+    .lang button:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
     main {
       max-width: 720px; margin: 0 auto;
       padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem) 4rem;
@@ -46,78 +55,255 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700;
       font-size: 1.15rem; margin: 2.25rem 0 0.75rem;
     }
+    h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
     p, li { color: rgba(255,255,255,0.88); }
     ul { padding-left: 1.2rem; }
     li { margin: 0.4rem 0; }
     a { color: var(--orange); }
+    code {
+      background: var(--surface); padding: 0.1em 0.35em;
+      border-radius: 3px; font-size: 0.92em;
+    }
+    .callout {
+      border: 1px solid var(--line); border-left: 3px solid var(--orange);
+      background: var(--surface); border-radius: 8px;
+      padding: 0.9rem 1.1rem; margin: 1.25rem 0;
+    }
+    .callout p { margin: 0; }
+    .toc { font-size: 0.92rem; }
     footer {
       margin-top: 3rem; padding-top: 1.5rem;
       border-top: 1px solid var(--line);
       font-size: 0.92rem; color: var(--muted);
     }
-  </style>
-</head>
+    footer a + a { margin-left: 1rem; }
+    /* Language switching. Both languages stay in the DOM; without JavaScript both are shown. */
+    html.js[data-lang="en"] [data-lang-block="es"],
+    html.js[data-lang="es"] [data-lang-block="en"] { display: none; }
+    html:not(.js) .lang { display: none; }
+  </style>  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      function pick() {
+        try {
+          var q = new URLSearchParams(location.search).get("lang");
+          if (q) {
+            q = q.toLowerCase().slice(0, 2);
+            if (q === "es" || q === "en") return q;
+          }
+        } catch (e) {}
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+        for (var i = 0; i < langs.length; i++) {
+          var l = String(langs[i] || "").toLowerCase();
+          if (l.indexOf("es") === 0) return "es";
+          if (l.indexOf("en") === 0) return "en";
+        }
+        return "en";
+      }
+      function apply(lang, updateUrl) {
+        root.setAttribute("data-lang", lang);
+        root.lang = lang;
+        var blocks = document.querySelectorAll("[data-lang-block]");
+        for (var i = 0; i < blocks.length; i++) {
+          blocks[i].hidden = blocks[i].getAttribute("data-lang-block") !== lang;
+        }
+        var btns = document.querySelectorAll("[data-set-lang]");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-set-lang") === lang ? "true" : "false");
+        }
+        var links = document.querySelectorAll("a[data-keep-lang]");
+        for (var k = 0; k < links.length; k++) {
+          var href = links[k].getAttribute("href").split("?")[0].split("#")[0];
+          links[k].setAttribute("href", href + "?lang=" + lang);
+        }
+        var title = document.querySelector("title[data-title-" + lang + "]");
+        if (title) document.title = title.getAttribute("data-title-" + lang);
+        if (updateUrl) {
+          try {
+            var url = new URL(location.href);
+            url.searchParams.set("lang", lang);
+            history.replaceState(null, "", url.pathname + url.search + url.hash);
+          } catch (e) {}
+        }
+      }
+      window.__armatusSetLang = apply;
+      apply(pick(), false);
+      document.addEventListener("DOMContentLoaded", function () { apply(pick(), false); });
+    })();
+  </script></head>
 <body>
   <header>
     <a class="mark" href="../">ARMATUS</a>
-    <a class="back" href="../">← Home</a>
+    <div class="head-actions">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+      </div>
+      <a class="back" href="../"><span data-lang-block="en">← Home</span><span data-lang-block="es">← Inicio</span></a>
+    </div>
   </header>
   <main>
-    <h1>Terms of Use</h1>
-    <p class="sub">Last updated: <strong>December 21, 2026</strong></p>
+  <article data-lang-block="en" lang="en">
+    <h1>Terms of Service</h1>
+    <p class="sub">Last updated: <strong>December 26, 2026</strong> · Effective: <strong>December 26, 2026</strong></p>
 
-    <p>These Terms of Use ("Terms") govern your access to and use of the <strong>Armatus</strong> mobile application and related services ("Armatus", "the Service"). By creating an account or using Armatus you agree to these Terms.</p>
+    <p>These Terms of Service (“Terms”) govern your access to and use of the <strong>ARMATUS mobile app</strong> (iOS and Android), the <strong>ARMATUS Coach Web Portal</strong> (<a href="https://www.armatus.space">https://www.armatus.space</a>) and the <strong>ARMATUS website</strong> (<a href="https://www.armatus.app">https://www.armatus.app</a>) (together, the “Service”), operated by <strong>Diego Armando Salinas (ARMATUS)</strong>, Monterrey, Nuevo León, México. By creating an account or using the Service you agree to these Terms and acknowledge our <a href="privacy.html" data-keep-lang>Privacy Policy</a>.</p>
 
     <h2>1. The Service</h2>
-    <p>Armatus provides personalised strength-training guidance, weekly plans, session logging, and related coaching features. The Service may use third-party machine-learning providers to generate coaching responses and plans based on the profile and activity data you provide.</p>
+    <p>ARMATUS provides strength-training guidance, weekly plans, workout logging, progress tracking, supplement logging, AI coaching features, and tools that let athletes share training information with a coach they choose. Some features use third-party artificial intelligence providers to generate plans, coaching responses and exercise illustrations.</p>
 
-    <h2>2. Eligibility</h2>
-    <p>You must be at least 13 years old (or 16 in the EU/UK) to use Armatus. By using the Service you represent that you meet this requirement and that the information you provide is accurate.</p>
+    <h2>2. Free service</h2>
+    <p>ARMATUS is currently offered <strong>free of charge</strong>. If optional paid features or subscriptions are ever introduced in the future, the pricing and terms will be clearly disclosed to you before any charge, and you will never be charged without your explicit agreement.</p>
 
-    <h2>3. Account</h2>
+    <h2>3. Eligibility and minimum age</h2>
+    <p>You must be at least <strong>16 years old</strong> to use ARMATUS. By using the Service you represent that you meet this requirement and that the information you provide is accurate.</p>
+
+    <h2>4. Your account</h2>
     <ul>
-      <li>You are responsible for maintaining the confidentiality of your login credentials and for activity under your account.</li>
-      <li>You may delete your account at any time from <em>Profile → Data &amp; account → Delete account &amp; data</em>.</li>
-      <li>We may suspend or terminate accounts that abuse the Service, attempt to reverse-engineer it, or violate these Terms.</li>
+      <li>You are responsible for keeping your login credentials confidential and for activity under your account.</li>
+      <li>You may delete your account at any time in the app from <em>Profile → Data &amp; account → Delete account &amp; data</em>, or by writing to <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a>. Deleting your account removes your data as described in the Privacy Policy.</li>
+      <li>We may suspend or terminate accounts that abuse the Service, attempt to gain unauthorized access or reverse-engineer it, or otherwise violate these Terms.</li>
     </ul>
 
-    <h2>4. Health &amp; training disclaimer</h2>
-    <p>Armatus provides <strong>general fitness guidance only</strong>. It is not medical advice, diagnosis, or treatment, and it is not a substitute for a qualified healthcare or coaching professional. Always consult your physician before starting or changing an exercise program. You accept full responsibility for how you interpret and apply any guidance from the Service. Stop training and seek medical help if you experience pain, dizziness, or other warning signs.</p>
+    <h2>5. Medical disclaimer and assumption of risk</h2>
+    <div class="callout"><p><strong>ARMATUS is for informational and personal fitness-tracking purposes only. It is not medical advice, diagnosis or treatment</strong>, and it is not a substitute for a qualified healthcare professional. Consult a qualified physician before starting or modifying any training regimen, especially if you have an injury, a medical condition, or are pregnant.</p></div>
+    <p>Physical exercise involves inherent risks, including serious injury. <strong>You expressly assume all physical risks associated with exercise and training</strong> performed using the Service. You are responsible for training within your abilities, using proper technique and safe equipment, and for stopping and seeking medical help if you feel pain, dizziness or other warning signs.</p>
 
-    <h2>5. Acceptable use</h2>
+    <h2>6. AI-generated content</h2>
+    <p>Some ARMATUS features, including AI coaching and generated plans, are powered by third-party artificial intelligence (currently <strong>OpenAI</strong>). <strong>AI outputs may be inaccurate, incomplete, outdated or inappropriate for a specific individual</strong>, including for your injuries, condition or experience. You are solely responsible for reviewing, verifying and adapting any AI suggestion — including loads, volume, technique and injury modifications — before following it, and for seeking professional advice when needed.</p>
+
+    <h2>7. Supplement tracking</h2>
+    <p>The Supplements feature is strictly a <strong>personal log</strong> of supplements you already choose to take. ARMATUS provides <strong>no medical, nutritional, dosage, safety, or drug/supplement interaction advice</strong>, and does not recommend or endorse any supplement. Consult a qualified physician, pharmacist or registered dietitian before taking any supplement.</p>
+
+    <h2>8. Coaches and athletes</h2>
+    <p>ARMATUS is strictly a <strong>software platform</strong> that lets an athlete share training information with a coach. ARMATUS does not employ, certify, vet, endorse or supervise independent coaches, and is not a party to any agreement between a coach and an athlete. <strong>ARMATUS is not responsible for a coach’s programming, advice, conduct, or any resulting injury.</strong> The athlete controls what is shared through sharing permissions and can unlink a coach at any time. Coaches are responsible for the plans, notes and routines they provide and for complying with applicable laws and professional standards.</p>
+
+    <h2>9. Acceptable use</h2>
     <ul>
-      <li>Do not misuse the Service, attempt unauthorized access, or interfere with its operation.</li>
-      <li>Do not upload unlawful, abusive, or infringing content.</li>
-      <li>Do not use Armatus to provide professional coaching services to third parties as if it were a licensed medical or clinical tool.</li>
+      <li>Do not misuse the Service, attempt unauthorized access, interfere with its operation, or overload it.</li>
+      <li>Do not upload or share unlawful, abusive, harmful or infringing content.</li>
+      <li>Do not present ARMATUS as a licensed medical, clinical or diagnostic tool.</li>
+      <li>Do not use shared links to access or expose another person’s data without authorization.</li>
     </ul>
 
-    <h2>6. Intellectual property</h2>
-    <p>Armatus, including its name, branding, design, bocetos, software, and content we provide, is owned by Armatus or its licensors. You retain ownership of the personal data and logs you enter. You grant us a limited license to process that content solely to operate and improve the Service.</p>
+    <h2>10. Intellectual property</h2>
+    <p>ARMATUS, including its name, branding, design, exercise illustrations (bocetos), software and content we provide, is owned by ARMATUS or its licensors. You retain ownership of the personal data and logs you enter. You grant us a limited license to process that content solely to operate, secure and improve the Service.</p>
 
-    <h2>7. Price &amp; App Store</h2>
-    <p>Armatus is free to download and train with. The App Store listing is handled by Apple under that store’s terms.</p>
+    <h2>11. Privacy</h2>
+    <p>Our collection and use of personal information is described in the <a href="privacy.html" data-keep-lang>Privacy Policy</a>.</p>
 
-    <h2>8. Privacy</h2>
-    <p>Our collection and use of personal information is described in the <a href="privacy.html">Privacy Policy</a>.</p>
+    <h2>12. Disclaimer of warranties</h2>
+    <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE”, WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND NON-INFRINGEMENT. We do not guarantee uninterrupted or error-free operation, or that plans or coaching output will meet your goals. Nothing in these Terms excludes warranties or rights that cannot be excluded under mandatory consumer protection laws.</p>
 
-    <h2>9. Disclaimer of warranties</h2>
-    <p>THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE” WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. We do not guarantee uninterrupted or error-free operation, or that coaching output will meet your goals.</p>
+    <h2>13. Limitation of liability</h2>
+    <p>To the maximum extent permitted by law, ARMATUS and its operator are not liable for any indirect, incidental, special, consequential or punitive damages, or for any loss of data, profits or training outcomes arising from your use of the Service. Our total liability for any claim relating to the Service will not exceed the greater of (a) the amount you paid us for the Service in the twelve months before the claim or (b) USD $50. <strong>This limitation is subject to mandatory consumer protection laws that cannot be waived</strong>, and does not limit liability for death or personal injury caused by negligence, fraud, or any other liability that cannot be limited by law.</p>
 
-    <h2>10. Limitation of liability</h2>
-    <p>To the maximum extent permitted by law, Armatus and its operators are not liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of data, profits, or training outcomes arising from your use of the Service. Our total liability for any claim relating to the Service will not exceed the greater of (a) the amount you paid us for the Service in the twelve months before the claim or (b) USD $50.</p>
+    <h2>14. Indemnity</h2>
+    <p>To the extent permitted by law, you agree to indemnify and hold harmless ARMATUS from claims by third parties arising out of your misuse of the Service or your violation of these Terms. This does not apply to consumers to the extent it would be unenforceable under mandatory consumer protection laws.</p>
 
-    <h2>11. Indemnity</h2>
-    <p>You agree to indemnify and hold harmless Armatus from claims arising out of your misuse of the Service, your violation of these Terms, or injury resulting from exercises you perform.</p>
+    <h2>15. Termination</h2>
+    <p>You may stop using the Service and delete your account at any time. We may suspend or end access if you materially breach these Terms. Sections that by their nature should survive termination (including disclaimers, limitation of liability and governing law) will survive.</p>
 
-    <h2>12. Changes</h2>
-    <p>We may update these Terms from time to time. The “Last updated” date will change when we do. Continued use after changes means you accept the revised Terms.</p>
+    <h2>16. Governing law and dispute resolution</h2>
+    <p>These Terms are governed by the laws of <strong>Mexico</strong>, and any dispute will be submitted to the competent courts of <strong>Monterrey, Nuevo León, México</strong>. This does not deprive consumers in the European Union, the United Kingdom, the United States or elsewhere of the mandatory protections of the consumer laws of their country of residence, including the right to bring proceedings before the courts of their residence where those laws so provide. If you are a consumer, please contact us first at <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> so we can try to resolve the issue.</p>
 
-    <h2>13. Contact</h2>
+    <h2>17. Changes</h2>
+    <p>We may update these Terms from time to time. The “Last updated” date will change when we do, and material changes will be communicated by an in-app notice where appropriate. Continued use after changes take effect means you accept the revised Terms.</p>
+
+    <h2>18. Contact</h2>
     <p>Questions about these Terms: <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a></p>
 
     <footer>
       <a href="../">← Back to ARMATUS</a>
+      <a href="privacy.html" data-keep-lang>Privacy Policy</a>
     </footer>
+  </article>
+
+  <article data-lang-block="es" lang="es">
+    <h1>Términos de Servicio</h1>
+    <p class="sub">Última actualización: <strong>26 de diciembre de 2026</strong> · Vigentes desde: <strong>26 de diciembre de 2026</strong></p>
+
+    <p>Estos Términos de Servicio (“Términos”) regulan tu acceso y uso de la <strong>app móvil ARMATUS</strong> (iOS y Android), el <strong>Portal Web para Coaches de ARMATUS</strong> (<a href="https://www.armatus.space">https://www.armatus.space</a>) y el <strong>sitio web de ARMATUS</strong> (<a href="https://www.armatus.app">https://www.armatus.app</a>) (en conjunto, el “Servicio”), operados por <strong>Diego Armando Salinas (ARMATUS)</strong>, Monterrey, Nuevo León, México. Al crear una cuenta o usar el Servicio aceptas estos Términos y reconoces nuestro <a href="privacy.html" data-keep-lang>Aviso de Privacidad</a>.</p>
+
+    <h2>1. El Servicio</h2>
+    <p>ARMATUS ofrece orientación de entrenamiento de fuerza, planes semanales, registro de entrenos, seguimiento de progreso, registro de suplementos, funciones de coaching con IA y herramientas para que los atletas compartan información de entrenamiento con el coach que elijan. Algunas funciones usan proveedores externos de inteligencia artificial para generar planes, respuestas de coaching e ilustraciones de ejercicios.</p>
+
+    <h2>2. Servicio gratuito</h2>
+    <p>Actualmente ARMATUS se ofrece <strong>de forma gratuita</strong>. Si en el futuro se introducen funciones de pago o suscripciones opcionales, los precios y condiciones se te informarán claramente antes de cualquier cargo, y nunca se te cobrará sin tu aceptación explícita.</p>
+
+    <h2>3. Elegibilidad y edad mínima</h2>
+    <p>Debes tener al menos <strong>16 años</strong> para usar ARMATUS. Al usar el Servicio declaras que cumples este requisito y que la información que proporcionas es veraz.</p>
+
+    <h2>4. Tu cuenta</h2>
+    <ul>
+      <li>Eres responsable de mantener la confidencialidad de tus credenciales y de la actividad en tu cuenta.</li>
+      <li>Puedes eliminar tu cuenta en cualquier momento en la app desde <em>Perfil → Datos y cuenta → Eliminar cuenta y datos</em>, o escribiendo a <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a>. Al eliminar tu cuenta se borran tus datos como se describe en la Política de Privacidad.</li>
+      <li>Podemos suspender o cancelar cuentas que abusen del Servicio, intenten acceder sin autorización o hacer ingeniería inversa, o que infrinjan estos Términos.</li>
+    </ul>
+
+    <h2>5. Aviso médico y asunción de riesgo</h2>
+    <div class="callout"><p><strong>ARMATUS tiene fines únicamente informativos y de registro personal de fitness. No es consejo médico, diagnóstico ni tratamiento</strong>, ni sustituye a un profesional de la salud calificado. Consulta a un médico calificado antes de iniciar o modificar cualquier programa de entrenamiento, especialmente si tienes una lesión, una condición médica o estás embarazada.</p></div>
+    <p>El ejercicio físico implica riesgos inherentes, incluidas lesiones graves. <strong>Asumes expresamente todos los riesgos físicos asociados con el ejercicio y el entrenamiento</strong> realizados usando el Servicio. Eres responsable de entrenar dentro de tus capacidades, usar técnica adecuada y equipo seguro, y de detenerte y buscar ayuda médica si sientes dolor, mareo u otras señales de alerta.</p>
+
+    <h2>6. Contenido generado por IA</h2>
+    <p>Algunas funciones de ARMATUS, incluido el coaching con IA y los planes generados, funcionan con inteligencia artificial de terceros (actualmente <strong>OpenAI</strong>). <strong>Los resultados de la IA pueden ser inexactos, incompletos, desactualizados o inapropiados para una persona en particular</strong>, incluidas tus lesiones, condición o experiencia. Eres el único responsable de revisar, verificar y adaptar cualquier sugerencia de la IA — incluidas cargas, volumen, técnica y modificaciones por lesión — antes de seguirla, y de buscar orientación profesional cuando sea necesario.</p>
+
+    <h2>7. Registro de suplementos</h2>
+    <p>La función de Suplementos es estrictamente un <strong>registro personal</strong> de los suplementos que tú ya decides tomar. ARMATUS <strong>no brinda ningún consejo médico, nutricional, de dosis, de seguridad ni sobre interacciones entre medicamentos o suplementos</strong>, y no recomienda ni respalda ningún suplemento. Consulta a un médico, farmacéutico o nutriólogo calificado antes de tomar cualquier suplemento.</p>
+
+    <h2>8. Coaches y atletas</h2>
+    <p>ARMATUS es estrictamente una <strong>plataforma de software</strong> que permite a un atleta compartir información de entrenamiento con un coach. ARMATUS no emplea, certifica, verifica, respalda ni supervisa a coaches independientes, y no es parte de ningún acuerdo entre un coach y un atleta. <strong>ARMATUS no es responsable de la programación, consejos o conducta de un coach, ni de cualquier lesión resultante.</strong> El atleta controla lo que comparte mediante los permisos de uso compartido y puede desvincular a un coach en cualquier momento. Los coaches son responsables de los planes, notas y rutinas que proporcionan y de cumplir las leyes y estándares profesionales aplicables.</p>
+
+    <h2>9. Uso aceptable</h2>
+    <ul>
+      <li>No hagas mal uso del Servicio, no intentes acceder sin autorización, ni interfieras con su funcionamiento o lo sobrecargues.</li>
+      <li>No subas ni compartas contenido ilegal, abusivo, dañino o que infrinja derechos.</li>
+      <li>No presentes ARMATUS como una herramienta médica, clínica o de diagnóstico autorizada.</li>
+      <li>No uses enlaces compartidos para acceder o exponer datos de otra persona sin autorización.</li>
+    </ul>
+
+    <h2>10. Propiedad intelectual</h2>
+    <p>ARMATUS, incluidos su nombre, marca, diseño, ilustraciones de ejercicios (bocetos), software y el contenido que proporcionamos, es propiedad de ARMATUS o de sus licenciantes. Tú conservas la propiedad de los datos personales y registros que ingresas. Nos otorgas una licencia limitada para tratar ese contenido únicamente para operar, proteger y mejorar el Servicio.</p>
+
+    <h2>11. Privacidad</h2>
+    <p>La forma en que recopilamos y usamos tu información personal se describe en la <a href="privacy.html" data-keep-lang>Política de Privacidad</a>.</p>
+
+    <h2>12. Exclusión de garantías</h2>
+    <p>EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY, EL SERVICIO SE PROPORCIONA “TAL CUAL” Y “SEGÚN DISPONIBILIDAD”, SIN GARANTÍAS DE NINGÚN TIPO, EXPRESAS O IMPLÍCITAS, INCLUIDAS LAS DE COMERCIABILIDAD, IDONEIDAD PARA UN FIN DETERMINADO, EXACTITUD Y NO INFRACCIÓN. No garantizamos un funcionamiento ininterrumpido o libre de errores, ni que los planes o respuestas de coaching cumplan tus objetivos. Nada en estos Términos excluye garantías o derechos que no puedan excluirse conforme a leyes obligatorias de protección al consumidor.</p>
+
+    <h2>13. Limitación de responsabilidad</h2>
+    <p>En la máxima medida permitida por la ley, ARMATUS y su operador no son responsables por daños indirectos, incidentales, especiales, consecuentes o punitivos, ni por pérdida de datos, ganancias o resultados de entrenamiento derivados del uso del Servicio. Nuestra responsabilidad total por cualquier reclamación relacionada con el Servicio no excederá el mayor de (a) el monto que nos hayas pagado por el Servicio en los doce meses anteriores a la reclamación o (b) USD $50. <strong>Esta limitación está sujeta a las leyes obligatorias de protección al consumidor que no pueden renunciarse</strong>, y no limita la responsabilidad por muerte o lesiones personales causadas por negligencia, fraude, ni cualquier otra responsabilidad que la ley no permita limitar.</p>
+
+    <h2>14. Indemnización</h2>
+    <p>En la medida permitida por la ley, aceptas indemnizar y sacar en paz y a salvo a ARMATUS frente a reclamaciones de terceros derivadas de tu mal uso del Servicio o de tu incumplimiento de estos Términos. Esto no aplica a consumidores en la medida en que sea inaplicable conforme a leyes obligatorias de protección al consumidor.</p>
+
+    <h2>15. Terminación</h2>
+    <p>Puedes dejar de usar el Servicio y eliminar tu cuenta en cualquier momento. Podemos suspender o terminar el acceso si incumples sustancialmente estos Términos. Las secciones que por su naturaleza deban subsistir (incluidas exclusiones de garantía, limitación de responsabilidad y ley aplicable) seguirán vigentes.</p>
+
+    <h2>16. Ley aplicable y resolución de controversias</h2>
+    <p>Estos Términos se rigen por las leyes de <strong>México</strong>, y cualquier controversia se someterá a los tribunales competentes de <strong>Monterrey, Nuevo León, México</strong>. Esto no priva a los consumidores de la Unión Europea, el Reino Unido, Estados Unidos u otros lugares de las protecciones obligatorias de las leyes de consumo de su país de residencia, incluido el derecho a acudir a los tribunales de su residencia cuando esas leyes así lo dispongan. Si eres consumidor, escríbenos primero a <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> para intentar resolver el problema.</p>
+
+    <h2>17. Cambios</h2>
+    <p>Podemos actualizar estos Términos. La fecha de “Última actualización” cambiará cuando lo hagamos, y los cambios sustanciales se comunicarán mediante un aviso en la app cuando corresponda. Si sigues usando el Servicio después de que los cambios entren en vigor, aceptas los Términos revisados.</p>
+
+    <h2>18. Contacto</h2>
+    <p>Preguntas sobre estos Términos: <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a></p>
+
+    <footer>
+      <a href="../">← Volver a ARMATUS</a>
+      <a href="privacy.html" data-keep-lang>Política de Privacidad</a>
+    </footer>
+  </article>
   </main>
-</body>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll("[data-set-lang]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          window.__armatusSetLang(this.getAttribute("data-set-lang"), true);
+        });
+      }
+    })();
+  </script></body>
 </html>
