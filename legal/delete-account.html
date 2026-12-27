@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-title-en="ARMATUS — Delete Account" data-title-es="ARMATUS — Eliminar cuenta">ARMATUS — Delete Account</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
+  <link rel="canonical" href="https://www.armatus.app/legal/delete-account" />
+  <style>
+    :root {
+      --black: #000; --surface: #1c1c1e; --orange: #ff6b35;
+      --white: #fff; --muted: #8e8e93; --line: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--black); color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem);
+      border-bottom: 1px solid var(--line);
+    }
+    .mark {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 800;
+      letter-spacing: 0.18em; font-size: 0.9rem; color: var(--white);
+      text-decoration: none;
+    }
+    .head-actions { display: flex; align-items: center; gap: 1.1rem; }
+    .back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+    .back:hover { color: var(--orange); }
+    .lang {
+      display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
+      overflow: hidden; background: var(--surface);
+    }
+    .lang button {
+      appearance: none; border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+      padding: 0.3rem 0.75rem; cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] { background: var(--orange); color: #000; }
+    .lang button:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+    main {
+      max-width: 720px; margin: 0 auto;
+      padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem) 4rem;
+    }
+    h1 {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -0.02em;
+      margin: 0 0 0.35rem;
+    }
+    .sub { color: var(--muted); margin-bottom: 2rem; }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700;
+      font-size: 1.15rem; margin: 2.25rem 0 0.75rem;
+    }
+    h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+    p, li { color: rgba(255,255,255,0.88); }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.4rem 0; }
+    a { color: var(--orange); }
+    code {
+      background: var(--surface); padding: 0.1em 0.35em;
+      border-radius: 3px; font-size: 0.92em;
+    }
+    .callout {
+      border: 1px solid var(--line); border-left: 3px solid var(--orange);
+      background: var(--surface); border-radius: 8px;
+      padding: 0.9rem 1.1rem; margin: 1.25rem 0;
+    }
+    .callout p { margin: 0; }
+    .toc { font-size: 0.92rem; }
+    footer {
+      margin-top: 3rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.92rem; color: var(--muted);
+    }
+    footer a + a { margin-left: 1rem; }
+    /* Language switching. Both languages stay in the DOM; without JavaScript both are shown. */
+    html.js[data-lang="en"] [data-lang-block="es"],
+    html.js[data-lang="es"] [data-lang-block="en"] { display: none; }
+    html:not(.js) .lang { display: none; }
+  </style>  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      function pick() {
+        try {
+          var q = new URLSearchParams(location.search).get("lang");
+          if (q) {
+            q = q.toLowerCase().slice(0, 2);
+            if (q === "es" || q === "en") return q;
+          }
+        } catch (e) {}
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+        for (var i = 0; i < langs.length; i++) {
+          var l = String(langs[i] || "").toLowerCase();
+          if (l.indexOf("es") === 0) return "es";
+          if (l.indexOf("en") === 0) return "en";
+        }
+        return "en";
+      }
+      function apply(lang, updateUrl) {
+        root.setAttribute("data-lang", lang);
+        root.lang = lang;
+        var blocks = document.querySelectorAll("[data-lang-block]");
+        for (var i = 0; i < blocks.length; i++) {
+          blocks[i].hidden = blocks[i].getAttribute("data-lang-block") !== lang;
+        }
+        var btns = document.querySelectorAll("[data-set-lang]");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-set-lang") === lang ? "true" : "false");
+        }
+        var links = document.querySelectorAll("a[data-keep-lang]");
+        for (var k = 0; k < links.length; k++) {
+          var href = links[k].getAttribute("href").split("?")[0].split("#")[0];
+          links[k].setAttribute("href", href + "?lang=" + lang);
+        }
+        var title = document.querySelector("title[data-title-" + lang + "]");
+        if (title) document.title = title.getAttribute("data-title-" + lang);
+        if (updateUrl) {
+          try {
+            var url = new URL(location.href);
+            url.searchParams.set("lang", lang);
+            history.replaceState(null, "", url.pathname + url.search + url.hash);
+          } catch (e) {}
+        }
+      }
+      window.__armatusSetLang = apply;
+      apply(pick(), false);
+      document.addEventListener("DOMContentLoaded", function () { apply(pick(), false); });
+    })();
+  </script></head>
+<body>
+  <header>
+    <a class="mark" href="../">ARMATUS</a>
+    <div class="head-actions">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set-lang="es" lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+      </div>
+      <a class="back" href="../"><span data-lang-block="en">← Home</span><span data-lang-block="es">← Inicio</span></a>
+    </div>
+  </header>
+  <main>
+  <article data-lang-block="en" lang="en">
+    <h1>Delete your ARMATUS account</h1>
+    <p class="sub">Last updated: <strong>December 27, 2026</strong></p>
+
+    <p>This page explains how to delete your ARMATUS account and all associated data. It applies to the <strong>ARMATUS mobile app</strong> (iOS and Android) and the <strong>ARMATUS Coach Web Portal</strong> at <a href="https://www.armatus.space/coach">https://www.armatus.space/coach</a>.</p>
+    <p>Account deletion is permanent. After deletion, you cannot recover the account or the data listed below.</p>
+
+    <h2>1. Delete in the app (instant)</h2>
+    <p>If you still have ARMATUS installed, you can delete your account immediately:</p>
+    <ul>
+      <li>Open <strong>ARMATUS</strong> → <strong>Profile</strong> → <strong>Settings</strong> → <strong>Delete Account</strong>.</li>
+      <li>In the Coach Portal, go to <a href="https://www.armatus.space/coach">armatus.space/coach</a> → <strong>Settings</strong> → <strong>Delete Account</strong>.</li>
+    </ul>
+    <p>In-app deletion removes your account and associated data right away through cascading deletion.</p>
+
+    <h2>2. Delete by email</h2>
+    <p>If you no longer have the app installed, email <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> from the email address registered to your ARMATUS account and request account deletion. We process these requests <strong>within 7 days</strong>.</p>
+    <div class="callout"><p>Send the request from your registered email address so we can confirm the account. We may ask you to confirm your identity before we complete deletion.</p></div>
+
+    <h2>3. What is deleted</h2>
+    <p>When your account is deleted, we permanently delete:</p>
+    <ul>
+      <li>your account profile;</li>
+      <li>workouts and training logs;</li>
+      <li>plans;</li>
+      <li>supplement logs;</li>
+      <li>coach links; and</li>
+      <li>reports.</li>
+    </ul>
+    <div class="callout"><p><strong>No personal workout or health data is retained after deletion.</strong> ARMATUS does not keep a copy of your personal training or health records once the account is deleted.</p></div>
+    <p>Limited operational records such as infrastructure backups, server logs, and crash diagnostics follow the short retention windows described in the <a href="privacy.html" data-keep-lang>Privacy Policy</a>, after which they are deleted or overwritten.</p>
+
+    <h2>4. Contact</h2>
+    <p>Questions about account deletion: <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a></p>
+    <p>Diego Armando Salinas (ARMATUS), Monterrey, Nuevo León, México</p>
+
+    <footer>
+      <a href="../">← Back to ARMATUS</a>
+      <a href="privacy.html" data-keep-lang>Privacy Policy</a>
+      <a href="terms.html" data-keep-lang>Terms of Service</a>
+    </footer>
+  </article>
+
+  <article data-lang-block="es" lang="es">
+    <h1>Elimina tu cuenta de ARMATUS</h1>
+    <p class="sub">Última actualización: <strong>27 de diciembre de 2026</strong></p>
+
+    <p>Esta página explica cómo eliminar tu cuenta de ARMATUS y todos los datos asociados. Aplica a la <strong>app móvil ARMATUS</strong> (iOS y Android) y al <strong>Portal Web para Coaches de ARMATUS</strong> en <a href="https://www.armatus.space/coach">https://www.armatus.space/coach</a>.</p>
+    <p>La eliminación de la cuenta es permanente. Después de eliminarla, no podrás recuperar la cuenta ni los datos que se indican abajo.</p>
+
+    <h2>1. Eliminar en la app (al instante)</h2>
+    <p>Si todavía tienes ARMATUS instalada, puedes eliminar tu cuenta de inmediato:</p>
+    <ul>
+      <li>Abre <strong>ARMATUS</strong> → <strong>Perfil</strong> → <strong>Ajustes</strong> → <strong>Eliminar cuenta</strong>.</li>
+      <li>En el Portal de Coaches, entra a <a href="https://www.armatus.space/coach">armatus.space/coach</a> → <strong>Ajustes</strong> → <strong>Eliminar cuenta</strong>.</li>
+    </ul>
+    <p>La eliminación en la app borra tu cuenta y los datos asociados de inmediato mediante borrado en cascada.</p>
+
+    <h2>2. Eliminar por correo</h2>
+    <p>Si ya no tienes la app instalada, escribe a <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> desde el correo registrado en tu cuenta de ARMATUS y solicita la eliminación de la cuenta. Procesamos estas solicitudes <strong>en un plazo máximo de 7 días</strong>.</p>
+    <div class="callout"><p>Envía la solicitud desde el correo registrado para que podamos confirmar la cuenta. Podemos pedirte que confirmes tu identidad antes de completar la eliminación.</p></div>
+
+    <h2>3. Qué se elimina</h2>
+    <p>Cuando se elimina tu cuenta, borramos de forma permanente:</p>
+    <ul>
+      <li>tu perfil de cuenta;</li>
+      <li>entrenos y registros de entrenamiento;</li>
+      <li>planes;</li>
+      <li>registros de suplementos;</li>
+      <li>vínculos con coaches; e</li>
+      <li>informes.</li>
+    </ul>
+    <div class="callout"><p><strong>Después de la eliminación no se conserva ningún dato personal de entrenos ni de salud.</strong> ARMATUS no guarda una copia de tus registros personales de entrenamiento o de salud una vez eliminada la cuenta.</p></div>
+    <p>Los registros operativos limitados, como respaldos de infraestructura, registros del servidor y diagnósticos de fallos, siguen los periodos cortos de conservación descritos en la <a href="privacy.html" data-keep-lang>Política de Privacidad</a>; después se eliminan o se sobrescriben.</p>
+
+    <h2>4. Contacto</h2>
+    <p>Preguntas sobre la eliminación de la cuenta: <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a></p>
+    <p>Diego Armando Salinas (ARMATUS), Monterrey, Nuevo León, México</p>
+
+    <footer>
+      <a href="../">← Volver a ARMATUS</a>
+      <a href="privacy.html" data-keep-lang>Política de Privacidad</a>
+      <a href="terms.html" data-keep-lang>Términos de Servicio</a>
+    </footer>
+  </article>
+  </main>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll("[data-set-lang]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          window.__armatusSetLang(this.getAttribute("data-set-lang"), true);
+        });
+      }
+    })();
+  </script></body>
+</html>

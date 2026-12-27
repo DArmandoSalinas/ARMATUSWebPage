@@ -146,7 +146,7 @@
   <main>
   <article data-lang-block="en" lang="en">
     <h1>Privacy Policy</h1>
-    <p class="sub">Last updated: <strong>December 26, 2026</strong> · Effective: <strong>December 26, 2026</strong></p>
+    <p class="sub">Last updated: <strong>December 27, 2026</strong> · Effective: <strong>December 26, 2026</strong></p>
 
     <p>This Privacy Policy explains how ARMATUS collects, uses, shares and protects personal data. It applies to:</p>
     <ul>
@@ -170,6 +170,7 @@
       <li><strong>AI coaching inputs and outputs.</strong> When you use AI coaching, we send relevant context — your profile, injuries and health/wellness details, recent workouts, and the messages you write — to <strong>OpenAI</strong>, which generates the coaching response. <strong>Coach chat transcripts are not stored on ARMATUS servers</strong>; conversation context is kept on your device and sent with your request so the coach can follow the conversation. We also use <strong>fal.ai</strong> as an optional fallback to generate exercise illustration sketches (“bocetos”); only a description of the exercise and illustration style is sent to fal.ai, <strong>no personal user data</strong>.</li>
       <li><strong>Coach Studio routines.</strong> Routines created and published in Coach Studio on armatus.space are stored on Vercel Blob (United States) so they can be opened through their shared link (<code>/rutina/{id}</code>).</li>
       <li><strong>Diagnostics and technical data.</strong> Our servers log standard request metadata such as IP address, user-agent, timestamps and a request ID to operate and secure the Service. We use Sentry for error/crash and performance telemetry, configured with <code>send_default_pii=False</code>, so reports contain technical details (error, device, app version) and not your name or email.</li>
+      <li><strong>Microphone and optional voice dictation.</strong> Voice dictation is optional. ARMATUS accesses the microphone only when you explicitly tap the dictate button. Speech is converted to text on your device with the operating system’s speech recognition (Apple Speech on iOS, Google Speech on Android) so you can fill a workout or plan prompt. ARMATUS never records, stores, or sells audio.</li>
     </ul>
     <div class="callout"><p><strong>No advertising, no ad trackers, no tracking cookies.</strong> ARMATUS shows no advertising, uses no third-party advertising or cross-app tracking SDKs, and sets no tracking cookies on armatus.app or armatus.space. We do not sell your personal data.</p></div>
 
@@ -209,7 +210,7 @@
 
     <h2>7. Data retention</h2>
     <ul>
-      <li><strong>Account, workout, health and supplement data:</strong> kept while your account is active, and deleted immediately through cascading deletion when you delete your account in the app (or in the Coach Portal) or ask us by email to delete it.</li>
+      <li><strong>Account, workout, health and supplement data:</strong> kept while your account is active, and deleted immediately through cascading deletion when you delete your account in the app (or in the Coach Portal) or ask us by email to delete it. See <a href="delete-account.html" data-keep-lang>Delete your ARMATUS account</a> for the steps.</li>
       <li><strong>Shared coach report links</strong> (<code>/informe/{token}</code>): expire automatically after <strong>30 days</strong>, or immediately when revoked or when the coach is unlinked.</li>
       <li><strong>Infrastructure backups, server logs, Sentry crash diagnostics, and OpenAI API logs</strong> (retained by OpenAI only for abuse monitoring, not for training): kept only for the limited operational retention windows of each provider, after which they are deleted or overwritten.</li>
     </ul>
@@ -222,7 +223,7 @@
     <ul>
       <li><strong>Access</strong> to your personal data.</li>
       <li><strong>Rectification</strong> of inaccurate data (you can edit most data in the app).</li>
-      <li><strong>Erasure</strong> — delete your account and data in the app from <em>Profile → Data &amp; account → Delete account &amp; data</em>, or by email.</li>
+      <li><strong>Erasure</strong> — delete your account and data in the app from <em>Profile → Data &amp; account → Delete account &amp; data</em>, or by email. Full instructions are on the <a href="delete-account.html" data-keep-lang>account deletion</a> page.</li>
       <li><strong>Portability</strong> — export your data as a JSON file in the app from <em>Profile → Export my data</em>.</li>
       <li><strong>Restriction</strong> of processing and <strong>objection</strong> to processing based on legitimate interests.</li>
       <li><strong>Withdrawal of consent at any time</strong>, without affecting processing carried out before.</li>
@@ -249,12 +250,13 @@
     <footer>
       <a href="../">← Back to ARMATUS</a>
       <a href="terms.html" data-keep-lang>Terms of Service</a>
+      <a href="delete-account.html" data-keep-lang>Delete account</a>
     </footer>
   </article>
 
   <article data-lang-block="es" lang="es">
     <h1>Política de Privacidad</h1>
-    <p class="sub">Última actualización: <strong>26 de diciembre de 2026</strong> · Vigente desde: <strong>26 de diciembre de 2026</strong></p>
+    <p class="sub">Última actualización: <strong>27 de diciembre de 2026</strong> · Vigente desde: <strong>26 de diciembre de 2026</strong></p>
 
     <p>Esta Política de Privacidad explica cómo ARMATUS recopila, usa, comparte y protege los datos personales. Aplica a:</p>
     <ul>
@@ -278,6 +280,7 @@
       <li><strong>Entradas y respuestas del coaching con IA.</strong> Cuando usas el coaching con IA, enviamos el contexto necesario — tu perfil, lesiones y datos de salud/bienestar, entrenos recientes y los mensajes que escribes — a <strong>OpenAI</strong>, que genera la respuesta. <strong>Las conversaciones con el coach no se guardan en los servidores de ARMATUS</strong>; el contexto de la conversación se conserva en tu dispositivo y se envía con tu solicitud para que el coach pueda seguir la conversación. También usamos <strong>fal.ai</strong> como respaldo opcional para generar bocetos de ilustración de ejercicios; a fal.ai solo se envía una descripción del ejercicio y del estilo de ilustración, <strong>sin datos personales del usuario</strong>.</li>
       <li><strong>Rutinas de Coach Studio.</strong> Las rutinas creadas y publicadas en Coach Studio en armatus.space se almacenan en Vercel Blob (Estados Unidos) para poder abrirse mediante su enlace compartido (<code>/rutina/{id}</code>).</li>
       <li><strong>Diagnóstico y datos técnicos.</strong> Nuestros servidores registran metadatos estándar de las solicitudes, como dirección IP, user-agent, fecha y hora y un ID de solicitud, para operar y proteger el Servicio. Usamos Sentry para telemetría de errores, fallos y rendimiento, configurado con <code>send_default_pii=False</code>, por lo que los reportes contienen detalles técnicos (error, dispositivo, versión de la app) y no tu nombre ni tu correo.</li>
+      <li><strong>Micrófono y dictado por voz opcional.</strong> El dictado por voz es opcional. ARMATUS accede al micrófono solo cuando tocas explícitamente el botón de dictado. El habla se convierte en texto en tu dispositivo con el reconocimiento de voz del sistema operativo (Apple Speech en iOS, Google Speech en Android) para completar el mensaje de tu entreno o plan. ARMATUS nunca graba, almacena ni vende audio.</li>
     </ul>
     <div class="callout"><p><strong>Sin publicidad, sin rastreadores publicitarios, sin cookies de seguimiento.</strong> ARMATUS no muestra publicidad, no usa SDKs de publicidad de terceros ni de rastreo entre apps, y no coloca cookies de seguimiento en armatus.app ni en armatus.space. No vendemos tus datos personales.</p></div>
 
@@ -317,7 +320,7 @@
 
     <h2>7. Conservación de datos</h2>
     <ul>
-      <li><strong>Datos de cuenta, entrenos, salud y suplementos:</strong> se conservan mientras tu cuenta esté activa y se eliminan de inmediato mediante borrado en cascada cuando eliminas tu cuenta en la app (o en el Portal de Coaches) o nos lo pides por correo.</li>
+      <li><strong>Datos de cuenta, entrenos, salud y suplementos:</strong> se conservan mientras tu cuenta esté activa y se eliminan de inmediato mediante borrado en cascada cuando eliminas tu cuenta en la app (o en el Portal de Coaches) o nos lo pides por correo. Consulta <a href="delete-account.html" data-keep-lang>Elimina tu cuenta de ARMATUS</a> para ver los pasos.</li>
       <li><strong>Enlaces de informes compartidos</strong> (<code>/informe/{token}</code>): caducan automáticamente a los <strong>30 días</strong>, o de inmediato si se revocan o se desvincula al coach.</li>
       <li><strong>Respaldos de infraestructura, registros del servidor, diagnósticos de Sentry y registros de la API de OpenAI</strong> (que OpenAI conserva solo para monitoreo de abusos, no para entrenamiento): se conservan únicamente durante los periodos operativos limitados de cada proveedor, y después se eliminan o sobrescriben.</li>
     </ul>
@@ -330,7 +333,7 @@
     <ul>
       <li><strong>Acceso</strong> a tus datos personales.</li>
       <li><strong>Rectificación</strong> de datos inexactos (puedes editar la mayoría en la app).</li>
-      <li><strong>Supresión</strong> — elimina tu cuenta y tus datos en la app desde <em>Perfil → Datos y cuenta → Eliminar cuenta y datos</em>, o por correo.</li>
+      <li><strong>Supresión</strong> — elimina tu cuenta y tus datos en la app desde <em>Perfil → Datos y cuenta → Eliminar cuenta y datos</em>, o por correo. Las instrucciones completas están en la página de <a href="delete-account.html" data-keep-lang>eliminación de cuenta</a>.</li>
       <li><strong>Portabilidad</strong> — exporta tus datos en formato JSON desde <em>Perfil → Exportar mis datos</em>.</li>
       <li><strong>Limitación</strong> del tratamiento y <strong>oposición</strong> al tratamiento basado en interés legítimo.</li>
       <li><strong>Retirar tu consentimiento en cualquier momento</strong>, sin afectar al tratamiento previo.</li>
@@ -349,7 +352,7 @@
     <h3>Identidad y domicilio del responsable</h3>
     <p><strong>Diego Armando Salinas (ARMATUS)</strong>, con domicilio en <strong>Monterrey, Nuevo León, México</strong>, es responsable del tratamiento de tus datos personales. Contacto: <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a>.</p>
     <h3>Datos personales que tratamos</h3>
-    <p>Datos de identificación y contacto (nombre, correo electrónico, identificadores de inicio de sesión de Apple o Google); datos de cuenta (hash de contraseña); datos de perfil y entrenamiento (edad, estatura, peso, sexo, nivel, objetivos, equipo, registros de entrenos); y <strong>datos personales sensibles</strong> de salud y bienestar (lesiones, condiciones crónicas, sueño, estrés, dieta, check-ins de readiness y registros de suplementos), que tratamos únicamente con tu consentimiento y para las finalidades primarias descritas.</p>
+    <p>Datos de identificación y contacto (nombre, correo electrónico, identificadores de inicio de sesión de Apple o Google); datos de cuenta (hash de contraseña); datos de perfil y entrenamiento (edad, estatura, peso, sexo, nivel, objetivos, equipo, registros de entrenos); y <strong>datos personales sensibles</strong> de salud y bienestar (lesiones, condiciones crónicas, sueño, estrés, dieta, check-ins de readiness y registros de suplementos), que tratamos únicamente con tu consentimiento y para las finalidades primarias descritas. El dictado por voz es opcional: el micrófono se usa solo cuando tocas el botón de dictado, el reconocimiento de voz ocurre en el dispositivo y ARMATUS nunca graba, almacena ni vende audio.</p>
     <h3>Finalidades primarias</h3>
     <ul>
       <li>Crear y administrar tu cuenta y brindarte la app, el portal de coaches y el sitio web.</li>
@@ -361,7 +364,7 @@
     <h3>Transferencias</h3>
     <p>Para operar el Servicio transferimos datos a encargados tecnológicos: <strong>Railway</strong> (alojamiento y base de datos), <strong>OpenAI</strong> (respuestas de IA), <strong>Sentry</strong> (diagnóstico de errores) y <strong>Vercel</strong> (alojamiento web y rutinas compartidas), ubicados en Estados Unidos. Estas transferencias son necesarias para la prestación del Servicio y no requieren tu consentimiento conforme a la ley aplicable. No vendemos ni transferimos tus datos a terceros con fines publicitarios. También podremos compartir datos con tu coach solo si lo vinculas y en la medida que permitas, o con autoridades cuando lo exija la ley.</p>
     <h3>Derechos ARCO</h3>
-    <p>Tienes derecho a <strong>Acceder, Rectificar, Cancelar</strong> tus datos personales y a <strong>Oponerte</strong> a su tratamiento (derechos ARCO). Para ejercerlos, envía una solicitud a <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> que incluya: tu nombre y el correo de tu cuenta; un medio para comunicarte la respuesta; los documentos que acrediten tu identidad (o la representación legal, en su caso); la descripción clara de los datos y del derecho que deseas ejercer; y cualquier elemento que facilite localizar tus datos. También puedes cancelar tu cuenta directamente en la app (<em>Perfil → Datos y cuenta → Eliminar cuenta y datos</em>) y obtener una copia de tus datos con <em>Exportar mis datos</em>.</p>
+    <p>Tienes derecho a <strong>Acceder, Rectificar, Cancelar</strong> tus datos personales y a <strong>Oponerte</strong> a su tratamiento (derechos ARCO). Para ejercerlos, envía una solicitud a <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> que incluya: tu nombre y el correo de tu cuenta; un medio para comunicarte la respuesta; los documentos que acrediten tu identidad (o la representación legal, en su caso); la descripción clara de los datos y del derecho que deseas ejercer; y cualquier elemento que facilite localizar tus datos. También puedes cancelar tu cuenta directamente en la app (<em>Perfil → Datos y cuenta → Eliminar cuenta y datos</em>) y obtener una copia de tus datos con <em>Exportar mis datos</em>. Consulta también <a href="delete-account.html" data-keep-lang>Elimina tu cuenta de ARMATUS</a>.</p>
     <p>Te comunicaremos la determinación en un plazo máximo de <strong>20 días hábiles</strong> desde que recibamos tu solicitud y, si procede, la haremos efectiva dentro de los <strong>15 días hábiles</strong> siguientes. Estos plazos pueden ampliarse una sola vez por un periodo igual cuando esté justificado.</p>
     <h3>Cómo limitar el uso o divulgación de tus datos</h3>
     <p>Puedes limitar el uso o divulgación de tus datos ajustando los interruptores de lo que compartes con tu coach, desvinculando a tu coach, dejando de usar las funciones de IA, retirando datos de salud de tu perfil o escribiendo a <a href="mailto:masdas.aipro@gmail.com">masdas.aipro@gmail.com</a> para solicitar la limitación. Puedes revocar tu consentimiento en cualquier momento, sin efectos retroactivos.</p>
@@ -379,6 +382,7 @@
     <footer>
       <a href="../">← Volver a ARMATUS</a>
       <a href="terms.html" data-keep-lang>Términos de Servicio</a>
+      <a href="delete-account.html" data-keep-lang>Eliminar cuenta</a>
     </footer>
   </article>
   </main>
