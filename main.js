@@ -16,7 +16,7 @@
         "ARMATUS es arquitectura de entrenamiento. Plan con dirección. Sesión con dosis. Técnica con estándar. Memoria que decide la siguiente carga.",
       "why.title": "Para atletas que no aceptan consejos genéricos.",
       "why.body":
-        "Fuerza, hipertrofia y resistencia estructurada en el mismo sistema. ARMATUS gestiona la carga total — gym y deporte — para progresar sin quemar el sistema nervioso.",
+        "Fuerza, hipertrofia y resistencia estructurada en el mismo sistema. ARMATUS toma en cuenta tu carga total — gym y deporte — para ayudarte a progresar de forma sostenible.",
 
       "pos.tag": "Principio",
       "pos.title": "Arquitectura. No listas.",
@@ -59,7 +59,7 @@
         "Logs, PRs, check-in del día (energía, tiempo, lugar) y carrera, bici o natación. La fatiga externa cuenta. La semana siguiente no empieza en cero.",
       "crit.scTitle": "En qué se basa",
       "crit.scLead":
-        "Práctica defendible ACSM / NSCA: especificidad, sobrecarga progresiva, recuperación e individualización. Creatividad con criterios — no novedad al azar.",
+        "Se inspira en principios de práctica común en entrenamiento de fuerza: especificidad, sobrecarga progresiva, recuperación e individualización. Creatividad con criterios — no novedad al azar.",
       "crit.s1t": "Especificidad",
       "crit.s1b":
         "El estímulo se elige por el objetivo. Fuerza privilegia compuestos y recuperación. Hipertrofia dosifica series duras por músculo. Un evento arma la semana alrededor de esa prueba.",
@@ -99,7 +99,7 @@
       "plan.tag": "02 · Plan semanal",
       "plan.title": "Overload con mapa. No ego.",
       "plan.lead":
-        "Cada semana tiene rumbo, dosis y razón. Empuja la progresión. Protege del sobreentrenamiento. El roadmap es visible — no improvisado.",
+        "Cada semana tiene rumbo, dosis y razón. Empuja la progresión y ayuda a evitar excesos de carga. El roadmap es visible — no improvisado.",
       "plan.cap1": "Semana",
       "plan.cap2": "Rationale",
       "plan.cap3": "Modos",
@@ -241,7 +241,7 @@
         "ARMATUS is training architecture. A week with direction. A session with dose. Technique with a standard. Memory that sets the next load.",
       "why.title": "For athletes who refuse generic advice.",
       "why.body":
-        "Strength, hypertrophy, and structured endurance in one system. ARMATUS manages total load — gym and sport — so you progress without torching the nervous system.",
+        "Strength, hypertrophy, and structured endurance in one system. ARMATUS accounts for your total load — gym and sport — to help you progress sustainably.",
 
       "pos.tag": "Principle",
       "pos.title": "Architecture. Not lists.",
@@ -284,7 +284,7 @@
         "Logs, PRs, the day’s check-in (energy, time, place), plus running, cycling, or swimming. External fatigue counts. Next week does not start from zero.",
       "crit.scTitle": "What it stands on",
       "crit.scLead":
-        "Defensible ACSM / NSCA practice: specificity, progressive overload, recovery, and individualization. Creative with criteria — not random novelty.",
+        "Inspired by common strength-training principles: specificity, progressive overload, recovery, and individualization. Creative with criteria — not random novelty.",
       "crit.s1t": "Specificity",
       "crit.s1b":
         "The stimulus is chosen from the goal. Strength privileges compounds and recovery. Hypertrophy doses hard sets per muscle. An event builds the week around that test.",
@@ -324,7 +324,7 @@
       "plan.tag": "02 · Weekly plan",
       "plan.title": "Overload with a map. Not ego.",
       "plan.lead":
-        "Every week has direction, dose, and rationale. It pushes progression. It guards against overtraining. The roadmap is visible — never guessed.",
+        "Every week has direction, dose, and rationale. It pushes progression and helps avoid excessive loading. The roadmap is visible — never guessed.",
       "plan.cap1": "Week",
       "plan.cap2": "Rationale",
       "plan.cap3": "Modes",
